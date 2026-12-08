@@ -1,0 +1,91 @@
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.idea/
+.vscode/
+.env
+*.db
+data/
+
+# Runtime state and demo output — never gets committed
+_state/
+_trash/
+demo_run/
+config.local.json
+processing-csa.json
+*.processing-csa.json
+
+# Internal agent & workflow directories
+.claude/
+.codex/
+.gemini/
+.agent/
+
+# Multi-Agent Coordination and Canonical Locks
+LOCK
+LOCK.*
+LOCK-CACHE.*
+*.lock
+LOCK*.txt
+LOCK.user.*
+LOCK.until.*
+LOCK.condition.*
+LOCK.dev.*
+LOCK.antigravity.*
+LOCK.bugsearch.*
+LOCK.permissions.json
+uv.lock
+!package-lock.json
+.automation-lock
+
+# Multi-Host Sync Conflicts
+*conflicted copy*
+* (Kopie)*
+* (Copy)*
+* (kopie)*
+* (copy)*
+*-conflict-*
+*.sync-conflict-*
+*.conflict
+*-CONFLIT-*
+*.sync-temp-*
+
+# Python & Test Temporary Storage
+.pytest_temp/
+.pytest_tmp*/
+
+# Test, coverage & wheel smoke
+.coverage
+.coverage.*
+.nyc_output/
+coverage/
+htmlcov/
+wheelhouse/
+.wheel-smoke/
+.turbo/
+.tox/
+.hypothesis/
+.mypy_cache/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+*.orig
+*.rej
+*.prof
+
+# OS & Desktop Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db

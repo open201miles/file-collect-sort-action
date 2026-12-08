@@ -1,0 +1,2 @@
+# Compatibility redirect: canonical machine-readable context lives in llms.txt
+See llms.txt: https://github.com/open201miles/file-collect-sort-action/blob/main/llms.txt

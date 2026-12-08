@@ -1,0 +1,98 @@
+# file-collect-sort-action (fcsa)
+
+> Configuration-driven file scan, categorize and act agent.
+
+## Project Information
+
+- **Repository**: https://github.com/open201miles/file-collect-sort-action
+- **Organization**: open201miles
+- **License**: MIT (audited inventory in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt), attribution in [`NOTICE`](NOTICE))
+- **Last Checked**: 2026-09-23 (Pfad B) / 2026-09-29 (Pfad A) / 2026-10-01 (Pfad B) / 2026-10-30 (Pfad A) / 2026-11-01 (Pfad B) / 2026-11-14 (Pfad A)
+- **Language**: Python 3.10+
+- **Package / CLI**: `fcsa` (v0.1.4)
+- **Documentation**: 18-Point Bilingual Navigation Parity (`README.md` & `README_de.md`) with reciprocal dual anchors, Four-View Architectural Topology (VIEW 1..VIEW 4 / SICHT 1..SICHT 4), § 521 BGB statutory liability notice, [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`llm.txt`](llm.txt) alias.
+- **Security & Privacy**: Local-first, no network access, no OCR engine bundled (pluggable optional backend). Full policy in [`SECURITY.md`](SECURITY.md).
+- **CI / Testing**: Multi-OS & multi-version GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml), lifecycle workflows in [`.github/workflows/stale.yml`](.github/workflows/stale.yml), [`.github/workflows/welcome.yml`](.github/workflows/welcome.yml), [`.github/workflows/auto-assign.yml`](.github/workflows/auto-assign.yml), and [`.github/workflows/label-sync.yml`](.github/workflows/label-sync.yml).
+
+## Overview
+
+`fcsa` scans configured folders, categorizes files against declared
+detection templates (filename/extension/content patterns + checks/gates),
+and applies a stepped sequence of actions per category: duplicate-check,
+move, copy, delete, OCR/text extraction, and information placement.
+
+Three config files drive everything: `config.json` (scan paths, format
+include/exclude, duplication rules, safety gates), `categories-definitions.json`
+(detection templates + `default_actions` + `default_stepping`), and
+`action-rules.json` (per-category parameters for each action id). A
+per-scan-path `processing-csa.json` (written into the scanned folder itself)
+tracks which files are known and carries a settings fingerprint so a config
+change forces reassessment.
+
+## Safety
+
+- Live runs refuse to execute until a dry run has been confirmed for that
+  exact scan path (settings fingerprint included — a config change re-arms
+  the gate).
+- `delete` is fail-closed: always moves to `trash_dir` unless both
+  `action-rules.json` (`delete.hard_delete: true`) and `config.json`
+  (`allow_hard_delete: true`) agree.
+- `scan_paths` is an explicit allowlist; any other path raises
+  `PathNotAllowedError`. Paths containing `.PRIVAT` or `CREDENTIALS` are
+  rejected at config load time.
+- `fcsa init` never points at a real folder — only at a fresh `inbox/`
+  subfolder of the config directory itself.
+
+## Usage
+
+```
+pip install -e .
+fcsa init <config-dir>
+fcsa run --config-dir <config-dir> --dry-run
+fcsa run --config-dir <config-dir>
+fcsa status --config-dir <config-dir>
+```
+
+## Stepping semantics
+
+`default_stepping: true` in a category definition means `default_actions`
+runs left-to-right exactly as listed, and a duplicated action id is
+dispatched twice. `default_stepping: false` treats the list as an unordered
+set (duplicates collapse to one dispatch).
+
+## Recycling note
+
+Deliberately does not depend on `filecommander` MCP tools
+(`fc_detect_duplicates`, `fc_ocr`, `fc_checksum`) for its core, to remain
+usable standalone; an agent invoking fcsa may wire the pluggable OCR backend
+(`ocr_backend.type: "command"`) to `fc_ocr` or the `dokument-ingest` skill's
+backends. See README.md "Why this exists" for the full reuse-vs-build
+verdict table (gardener, work-autonomous, n8n-workflow-manager, KnowledgeDigest,
+doc-handler-bundle members, MailProcessor/UniversalDocsGrabber).
+
+## Architecture & Governance Invariants
+
+- `INV-LOCAL-01`: 100% Local-First & Zero-Egress standard library core.
+- `INV-SEC-02`: Unprivileged User-Mode (`RunAsInvoker`) process execution.
+- `INV-GATE-03`: Mandatory Dry-Run-First Safety Gate re-armed on settings drift.
+- `INV-FPT-04`: Cryptographic Settings Fingerprint via SHA-256 digest.
+- `INV-DEL-05`: Fail-Closed Double-Gated Delete with default trash relocation.
+- `INV-PTH-06`: Strict Path Allowlist with defensive `.PRIVAT` / `CREDENTIALS` rejection.
+- `INV-MEM-07`: Per-Folder Processing Memory Ledger (`processing-csa.json`).
+- `INV-STP-08`: Configurable Stepping Semantics (ordered sequence vs. deduplicated set).
+- `INV-LLM-09`: Bilingual Parity & LLM-Ready Context architecture.
+- `INV-SLA-10`: 48-Hour Response & 5-Day Triage Security SLA.
+
+## Repository Structure
+
+- `fcsa/` — core package (config, fingerprint, memory, scanner, categorizer,
+  actions, duplicates, trash, ocr, pipeline, cli)
+- `fcsa/_examples/` — safe example config files, packaged as `fcsa` package
+  data (`fcsa init` copies these, never a real user folder); `examples/`
+  at the repo root documents them without duplicating the JSON
+- `tests/` — 128 pytest tests, all against synthetic tmp_path fixtures + metadata/CI contract tests
+
+## Status
+
+Development (first build pass / Durchgang 1). No real user folder has been
+scanned or activated.

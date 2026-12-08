@@ -1,0 +1,180 @@
+================================================================================
+THIRD-PARTY LICENSES & LEVEL 1 SBOM TRANSPARENCY INVENTORY
+================================================================================
+
+Repository:       open201miles/file-collect-sort-action
+Project:          fcsa (file-collect-sort-action)
+Version:          0.1.4
+Audit Date:       2026-09-29 (Pfad A) / 2026-10-01 (Pfad B Discoverability, Visual Architecture & Level 1 SBOM Re-Audit) / 2026-10-30 (Pfad A CI-Matrix-Härtung, Safe Temp Storage & Level 1 SBOM Re-Audit) / 2026-11-14 (Pfad A Repository Hygiene, PEP 621 Optional-Deps, Privacy Gate & Contract Audit)
+License Status:   100% Permissive Open Source (0% Copyleft, 0 AGPL/GPL, 0 Telemetry)
+Level 1 SBOM:     Audited & Verified Permissive Core
+Execution Mode:   Unprivileged RunAsInvoker Non-Elevation Certified
+Umbrella:         open-bricks (https://github.com/open-bricks)
+Parent Org:       open201miles (https://github.com/open201miles)
+Canonical Notice: NOTICE (https://github.com/open201miles/file-collect-sort-action/blob/main/NOTICE)
+
+--------------------------------------------------------------------------------
+1. COMPLIANCE & GOVERNANCE SUMMARY
+--------------------------------------------------------------------------------
+file-collect-sort-action (fcsa) provides a configuration-driven, dry-run-first
+file scanning, triage, categorization, and action engine. In strict adherence to
+open-bricks and open201miles governance standards:
+
+- Direct Runtime Copyleft Risk: 0% (Zero Copyleft; 0 AGPL, 0 GPL, 0 LGPL).
+- Network Egress / Telemetry Risk: 0% (100% Local-First, Zero-Egress, offline).
+- Runtime Dependency Footprint: Zero external runtime dependencies (dependencies = []).
+- Unprivileged Execution: Runs strictly in unprivileged user space (RunAsInvoker).
+- Permissive Distribution: MIT License, PSF-2.0, and Apache-2.0 compatibility.
+
+Architectural Invariant Guarantees:
+- INV-LOCAL-01: Zero-Egress / 100% Offline execution.
+- INV-SEC-02:   RunAsInvoker unprivileged execution (zero Administrator elevation).
+- INV-GATE-03:  Mandatory Dry-Run-First safety gate before live mutations.
+- INV-FPT-04:   Cryptographic settings digest (SHA-256) detects configuration drift.
+- INV-DEL-05:   Fail-Closed Double-Gated Delete (defaults to non-destructive trash).
+- INV-PTH-06:   Strict Path Allowlist Guard (rejects sensitive or out-of-scope paths).
+- INV-MEM-07:   Per-Folder Processing Memory (processing-csa.json idempotent tracking).
+- INV-STP-08:   Configurable Stepping Semantics (ordered vs. set dispatch).
+- INV-LLM-09:   Bilingual parity & LLM-ready index (18-point dual anchors & llms.txt).
+- INV-SLA-10:   48-hour security response SLA and 5-business-day triage commitment.
+
+--------------------------------------------------------------------------------
+2. DIRECT RUNTIME DEPENDENCIES
+--------------------------------------------------------------------------------
+Package:         Python Standard Library
+Version:         >=3.10
+License:         Python Software Foundation License 2.0 (PSF-2.0)
+SPDX Identifier: PSF-2.0
+Purpose:         Core scanning, file hashing (hashlib.sha256), mutations (shutil),
+                 JSON parsing, dataclasses, CLI parsing (argparse), path operations (pathlib).
+Upstream:        https://github.com/python/cpython
+
+External Runtime Libraries: ZERO (0).
+
+--------------------------------------------------------------------------------
+3. OPTIONAL CLI & TOOL ADAPTERS
+--------------------------------------------------------------------------------
+Package:         Tesseract OCR (Optional CLI tool)
+License:         Apache License 2.0 (Apache-2.0)
+SPDX Identifier: Apache-2.0
+Purpose:         Optional optical character recognition for image-to-text extraction.
+Upstream:        https://github.com/tesseract-ocr/tesseract
+
+Package:         fc_ocr (Optional MCP tool adapter)
+License:         MIT License
+SPDX Identifier: MIT
+Purpose:         MCP OCR tool adapter provided by filecommander-mcp.
+Upstream:        https://github.com/open201miles/filecommander-mcp
+
+--------------------------------------------------------------------------------
+4. DEVELOPMENT & BUILD-TIME DEPENDENCIES
+--------------------------------------------------------------------------------
+Development and build tools are restricted strictly to isolated development,
+test harnesses, and automated CI workflows. They are never bundled into runtime
+packages or distributed distributions:
+
+Package:         pytest
+Version Range:   >=7.0.0
+License:         MIT License
+SPDX Identifier: MIT
+Purpose:         Unit, integration, dry-run, fingerprinting, and metadata contract testing.
+Upstream:        https://github.com/pytest-dev/pytest
+
+Package:         ruff
+Version Range:   >=0.1.0
+License:         MIT License / Apache License 2.0
+SPDX Identifier: MIT OR Apache-2.0
+Purpose:         High-performance linting, formatting, and code style validation.
+Upstream:        https://github.com/astral-sh/ruff
+
+Package:         setuptools
+Version Range:   >=77.0
+License:         MIT License
+SPDX Identifier: MIT
+Purpose:         PEP 517 / PEP 621 compliant package building and metadata packaging.
+Upstream:        https://github.com/pypa/setuptools
+
+Package:         wheel
+Version Range:   ==0.48.0 (CI pin; includes CVE-2026-24049 fix)
+License:         MIT License
+SPDX Identifier: MIT
+Purpose:         Wheel binary distribution artifact packaging.
+Upstream:        https://github.com/pypa/wheel
+
+Package:         build
+Version Range:   ==1.6.1 (CI pin; unyanked PyPA build frontend)
+License:         MIT License
+SPDX Identifier: MIT
+Purpose:         PEP 517 build frontend.
+Upstream:        https://github.com/pypa/build
+
+--------------------------------------------------------------------------------
+5. FULL LICENSE TEXTS
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2 (PSF-2.0)
+--------------------------------------------------------------------------------
+1. This LICENSE AGREEMENT is between the Python Software Foundation ("PSF"), and
+the Individual or Organization ("Licensee") accessing and otherwise using this
+software ("Python") in source or binary form and its associated documentation.
+
+2. Subject to the terms and conditions of this License Agreement, PSF hereby
+grants Licensee a nonexclusive, royalty-free, world-wide license to reproduce,
+analyze, test, perform and/or display publicly, prepare derivative works, distribute,
+and otherwise use Python alone or in any derivative version, provided, however, that
+PSF's License Agreement and PSF's notice of copyright, i.e., "Copyright (c) 2001-2026
+Python Software Foundation; All Rights Reserved" are included in each copy of Python
+alone or in any derivative version prepared by Licensee.
+
+3. In the event Licensee prepares a derivative work that is based on or incorporates
+Python or any part thereof, and wants to make the derivative work available to others
+as provided herein, then Licensee hereby agrees to include in any such work a brief
+summary of the changes made to Python.
+
+4. PSF is making Python available to Licensee on an "AS IS" basis. PSF MAKES NO
+REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. BY WAY OF EXAMPLE, BUT NOT
+LIMITATION, PSF MAKES NO AND DISCLAIMS ANY REPRESENTATION OR WARRANTY OF
+MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF PYTHON
+WILL NOT INFRINGE ANY THIRD PARTY RIGHTS.
+
+5. PSF SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON FOR ANY
+INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS A RESULT OF MODIFYING,
+DISTRIBUTING, OR OTHERWISE USING PYTHON, OR ANY DERIVATIVE THEREOF, EVEN IF
+ADVISED OF THE POSSIBILITY THEREOF.
+
+--------------------------------------------------------------------------------
+MIT LICENSE (MIT)
+--------------------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+APACHE LICENSE, VERSION 2.0 (Apache-2.0)
+--------------------------------------------------------------------------------
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.

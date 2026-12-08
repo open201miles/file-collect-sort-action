@@ -1,0 +1,70 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+        python-version:
+          - "3.10"
+          - "3.11"
+          - "3.12"
+          - "3.13"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+      - name: Check git diff hygiene
+        run: git diff --check
+      - name: Install development dependencies
+        run: >-
+          python -m pip install
+          build==1.6.1
+          pytest==9.1.1
+          ruff==0.15.18
+          "setuptools>=77.0"
+          wheel==0.48.0
+          "tomli==2.2.1; python_version < '3.11'"
+          && python -m pip install --no-build-isolation -e .
+      - name: Verify dependency consistency
+        run: python -m pip check
+      - name: Dry-run package install check
+        run: python -m pip install --no-build-isolation --dry-run .
+      - name: Bytecode compilation gate
+        run: python -m compileall -q fcsa tests
+      # Packaging tests inspect dist/*.whl, so produce the artifact first.
+      - name: Build wheel
+        run: python -m build --wheel --no-isolation
+      - name: Test
+        run: python -m pytest -ra -v
+      - name: Lint
+        run: python -m ruff check .
+      - name: Verify wheel packaging integrity
+        run: >-
+          python -c "import zipfile, glob, sys; whls = glob.glob('dist/*.whl'); sys.exit(1) if not whls else None; z = zipfile.ZipFile(whls[-1]); bad = [f for f in z.namelist() if '__pycache__' in f or f.endswith('.pyc')]; (print('Found bytecode in wheel:', bad) or sys.exit(1)) if bad else print('Wheel packaging verified clean: 0 bytecode files.')"
+      - name: Smoke-test installed package CLI
+        run: python -m fcsa.cli --help && fcsa --help

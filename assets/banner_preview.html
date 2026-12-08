@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>file-collect-sort-action // Animated Banner Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070a13;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --blue: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #c084fc;
+      --accent: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.15), transparent),
+        radial-gradient(circle 600px at 90% 80%, rgba(52, 211, 153, 0.08), transparent);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Top Navigation Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      padding: 16px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #0284c7, #059669);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    /* Banner Showcase Canvas Area */
+    .banner-card {
+      background: #080c16;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(56, 189, 248, 0.08);
+      position: relative;
+    }
+
+    .banner-wrapper {
+      width: 100%;
+      line-height: 0;
+      position: relative;
+    }
+
+    .banner-wrapper img, .banner-wrapper object, .banner-wrapper svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Live Control Toolbar */
+    .toolbar-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .toolbar-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-box.blue { border-left: 3px solid var(--blue); }
+    .stat-box.green { border-left: 3px solid var(--green); }
+    .stat-box.amber { border-left: 3px solid var(--amber); }
+
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* Explanation & Features Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: #334155;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .num-blue { background: rgba(56, 189, 248, 0.15); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .num-purple { background: rgba(192, 132, 252, 0.15); color: var(--purple); border: 1px solid rgba(192, 132, 252, 0.3); }
+    .num-amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+
+    .info-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .info-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .code-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #e2e8f0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      font-size: 12px;
+      color: #64748b;
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Top Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🧃</div>
+        <div>
+          <h1 class="brand-title">file-collect-sort-action</h1>
+          <div class="brand-sub">AUTOMATED PIPELINE &amp; EXTRACTED ACTION JUICE</div>
+        </div>
+      </div>
+      <div class="header-links">
+        <button class="btn btn-secondary" onclick="toggleBackground()">🌓 Theme Preview</button>
+        <button class="btn btn-primary" onclick="window.open('banner.svg', '_blank')">🔍 Raw SVG öffnen</button>
+      </div>
+    </header>
+
+    <!-- Main Banner Display -->
+    <div class="banner-card" id="bannerCard">
+      <div class="banner-wrapper">
+        <object id="bannerObject" data="banner.svg" type="image/svg+xml" style="width: 100%; height: auto;"></object>
+      </div>
+    </div>
+
+    <!-- Live Telemetry & Stats -->
+    <div class="toolbar-card">
+      
+      <!-- Panel 1: Live Factory Status -->
+      <div class="panel">
+        <div class="panel-title">⚡ Live Factory Throughput</div>
+        <div class="stat-row">
+          <div class="stat-box blue">
+            <div class="stat-val" id="collectedCount">1,482</div>
+            <div class="stat-lbl">📥 Collected</div>
+          </div>
+          <div class="stat-box green">
+            <div class="stat-val" id="sortedCount">1,479</div>
+            <div class="stat-lbl">🔀 Sorted</div>
+          </div>
+          <div class="stat-box amber">
+            <div class="stat-val" id="juicedCount">99.8%</div>
+            <div class="stat-lbl">🧃 Action Saft</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Three Akten-Saft Levels -->
+      <div class="panel">
+        <div class="panel-title">🧃 3 Saftfässer Füllstände</div>
+        <div class="stat-row">
+          <div class="stat-box blue">
+            <div class="stat-val" style="color: var(--blue);">88%</div>
+            <div class="stat-lbl">Blue (Parse)</div>
+          </div>
+          <div class="stat-box green">
+            <div class="stat-val" style="color: var(--green);">94%</div>
+            <div class="stat-lbl">Green (Move)</div>
+          </div>
+          <div class="stat-box amber">
+            <div class="stat-val" style="color: var(--amber);">76%</div>
+            <div class="stat-lbl">Amber (Exec)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Safety Gate -->
+      <div class="panel">
+        <div class="panel-title">🛡️ Safety &amp; Dry-Run Model</div>
+        <div style="font-size: 12px; color: #94a3b8; line-height: 1.5;">
+          • <span class="code-tag">Dry-Run Gate</span> vor jedem Live-Lauf<br>
+          • <span class="code-tag">Fingerprint</span> prüft Konfigurations-Änderungen<br>
+          • <span class="code-tag">Fail-Closed Trash</span> verhindert Datenverlust
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3 Pipeline Stages Explained -->
+    <div class="info-grid">
+      
+      <!-- Stage 1 -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <span class="info-num num-blue">01</span>
+          <span class="info-title">COLLECT // Schacht</span>
+        </div>
+        <div class="info-body">
+          Dateien und Ordner fallen aus dem <strong>Eingangs-Schacht</strong> (Inbox/Scanner). 
+          Unterstützt beliebige Dateitypen (<span class="code-tag">.log</span>, <span class="code-tag">.doc</span>, <span class="code-tag">.csv</span>, <span class="code-tag">.json</span>).
+        </div>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <span class="info-num num-purple">02</span>
+          <span class="info-title">SORT // Weiche</span>
+        </div>
+        <div class="info-body">
+          Ein optischer Sensor scannt jedes Element auf dem Hauptlaufband. 
+          Die <strong>intelligente Weiche</strong> verteilt die Ordner nach Erkennungsregeln &amp; Farbe auf 3 getrennte Pfade.
+        </div>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <span class="info-num num-amber">03</span>
+          <span class="info-title">ACTION // Presse &amp; Saft</span>
+        </div>
+        <div class="info-body">
+          3 hydraulische <strong>Aktions-Pressen</strong> stanzen die sortierten Akten zu hochkonzentriertem <strong>Aktions-Saft</strong> in 3 Saftfässern (Extrahieren, Synchronisieren, Ausführen).
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      github.com/open201miles/file-collect-sort-action &bull; Vector Animation Engine
+    </footer>
+
+  </div>
+
+  <script>
+    // Live ticking simulation for counters
+    let count = 1482;
+    setInterval(() => {
+      count += Math.floor(Math.random() * 2) + 1;
+      document.getElementById('collectedCount').innerText = count.toLocaleString();
+      document.getElementById('sortedCount').innerText = (count - Math.floor(Math.random() * 4)).toLocaleString();
+    }, 2000);
+
+    // Theme toggle
+    let isDark = true;
+    function toggleBackground() {
+      isDark = !isDark;
+      const card = document.getElementById('bannerCard');
+      card.style.background = isDark ? '#080c16' : '#ffffff';
+      card.style.borderColor = isDark ? '#1e293b' : '#e2e8f0';
+    }
+  </script>
+</body>
+</html>

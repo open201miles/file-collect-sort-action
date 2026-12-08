@@ -1,0 +1,48 @@
+{
+  "_comment": "Demo-Kategorien. <CONFIG_DIR> wird von 'fcsa init' durch den Config-Ordner ersetzt -- alle Zielordner bleiben innerhalb der Demo-Inbox-Struktur.",
+
+  "categories": [
+    {
+      "id": "invoices",
+      "display_name": "Rechnungen",
+      "detection": {
+        "filename_patterns": ["(?i)rechnung", "(?i)invoice"],
+        "extensions": [".pdf"],
+        "content_patterns": ["(?i)rechnungsnummer", "(?i)invoice number"]
+      },
+      "checks": [
+        {"type": "min_size_bytes", "value": 1}
+      ],
+      "gates": [
+        {"type": "requires_extension_in", "value": [".pdf"]}
+      ],
+      "default_target": "<CONFIG_DIR>/sorted/rechnungen",
+      "default_actions": ["duplicate_check", "ocr_extract", "move", "place_information"],
+      "default_stepping": true
+    },
+    {
+      "id": "images",
+      "display_name": "Bilder",
+      "detection": {
+        "extensions": [".jpg", ".jpeg", ".png", ".gif"]
+      },
+      "checks": [],
+      "gates": [],
+      "default_target": "<CONFIG_DIR>/sorted/bilder",
+      "default_actions": ["duplicate_check", "move"],
+      "default_stepping": true
+    },
+    {
+      "id": "unsorted",
+      "display_name": "Unsortiert (Fallback)",
+      "detection": {},
+      "checks": [],
+      "gates": [],
+      "default_target": "<CONFIG_DIR>/sorted/unsortiert",
+      "default_actions": ["move"],
+      "default_stepping": true
+    }
+  ],
+
+  "fallback_category": "unsorted"
+}

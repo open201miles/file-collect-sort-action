@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open201miles/file-collect-sort-action/blob/main/fcsa/run_report.schema.json",
+  "title": "fcsa run report",
+  "description": "Stable machine-readable output of fcsa run --json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "command",
+    "config_dir",
+    "mode",
+    "dry_run",
+    "force_first_run",
+    "status",
+    "exit_code",
+    "results",
+    "errors",
+    "summary"
+  ],
+  "properties": {
+    "schema": {"const": "fcsa.run-report.v1"},
+    "command": {"const": "run"},
+    "config_dir": {"type": "string"},
+    "mode": {"enum": ["dry-run", "live"]},
+    "dry_run": {"type": "boolean"},
+    "force_first_run": {"type": "boolean"},
+    "status": {"enum": ["ok", "error"]},
+    "exit_code": {"enum": [0, 1, 2]},
+    "results": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/pathResult"}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/error"}
+    },
+    "summary": {"$ref": "#/$defs/summary"}
+  },
+  "$defs": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "type", "message"],
+      "properties": {
+        "scope": {"enum": ["config", "scan_path", "file"]},
+        "path": {"type": "string"},
+        "type": {"type": "string"},
+        "message": {"type": "string"}
+      }
+    },
+    "planStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "detail", "would_mutate_fs"],
+      "properties": {
+        "action": {"type": "string"},
+        "detail": {"type": "string"},
+        "would_mutate_fs": {"type": "boolean"}
+      }
+    },
+    "fileResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rel_path",
+        "category_id",
+        "matched_category",
+        "status",
+        "had_error",
+        "applied_actions",
+        "call_log",
+        "plan"
+      ],
+      "properties": {
+        "rel_path": {"type": "string"},
+        "category_id": {"type": "string"},
+        "matched_category": {"type": "boolean"},
+        "status": {"enum": ["processed", "dry_run_only", "error"]},
+        "had_error": {"type": "boolean"},
+        "applied_actions": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "call_log": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "plan": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/planStep"}
+        }
+      }
+    },
+    "pathResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scan_path",
+        "mode",
+        "dry_run",
+        "was_stale",
+        "unchanged_count",
+        "skipped_locked",
+        "files",
+        "error"
+      ],
+      "properties": {
+        "scan_path": {"type": "string"},
+        "mode": {"enum": ["dry-run", "live"]},
+        "dry_run": {"type": "boolean"},
+        "was_stale": {"type": "boolean"},
+        "unchanged_count": {"type": "integer", "minimum": 0},
+        "skipped_locked": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "files": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/fileResult"}
+        },
+        "error": {
+          "anyOf": [
+            {"$ref": "#/$defs/error"},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scan_paths",
+        "files_reassessed",
+        "files_unchanged",
+        "files_skipped_locked",
+        "files_with_errors"
+      ],
+      "properties": {
+        "scan_paths": {"type": "integer", "minimum": 0},
+        "files_reassessed": {"type": "integer", "minimum": 0},
+        "files_unchanged": {"type": "integer", "minimum": 0},
+        "files_skipped_locked": {"type": "integer", "minimum": 0},
+        "files_with_errors": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

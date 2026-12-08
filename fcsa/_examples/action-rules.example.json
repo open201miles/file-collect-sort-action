@@ -1,0 +1,31 @@
+{
+  "_comment": "Aktionsparameter je Kategorie. 'target': 'default' verwendet default_target aus categories-definitions.json; ein abweichender Pfad ueberschreibt ihn gezielt fuer diese eine Aktion.",
+
+  "rules": {
+    "invoices": {
+      "move": { "target": "default" },
+      "duplicate_check": { "mode": "rename" },
+      "ocr_extract": { "backend": { "type": "none" } },
+      "delete": { "hard_delete": false },
+      "information_placement_order": ["sidecar_file", "processing_memory"]
+    },
+    "images": {
+      "move": { "target": "default" },
+      "duplicate_check": { "mode": "skip" },
+      "delete": { "hard_delete": false },
+      "information_placement_order": ["sidecar_file"]
+    },
+    "unsorted": {
+      "move": { "target": "default" },
+      "delete": { "hard_delete": false },
+      "information_placement_order": ["sidecar_file"]
+    }
+  },
+
+  "default_rule": {
+    "move": { "target": "default" },
+    "duplicate_check": { "mode": "rename" },
+    "delete": { "hard_delete": false },
+    "information_placement_order": ["sidecar_file"]
+  }
+}

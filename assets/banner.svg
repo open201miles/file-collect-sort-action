@@ -1,0 +1,1106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    <!-- Fonts -->
+    <style><![CDATA[
+
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;800&display=swap');
+
+      * {
+        box-sizing: border-box;
+      }
+
+      .tech-title {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        fill: #FFFFFF;
+        letter-spacing: -0.5px;
+      }
+
+      .tech-subtitle {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 11px;
+        fill: #94A3B8;
+        letter-spacing: 1.5px;
+      }
+
+      .badge-text {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+      }
+
+      .label-text {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+      }
+
+      .vat-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.3px;
+      }
+
+      .vat-sub {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        font-size: 9px;
+      }
+
+      /* === CONVEYOR & GEAR ANIMATIONS === */
+      @keyframes rotateGear {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes rotateGearRev {
+        0% { transform: rotate(360deg); }
+        100% { transform: rotate(0deg); }
+      }
+      .gear-spin {
+        transform-origin: center;
+        animation: rotateGear 2.5s linear infinite;
+      }
+      .gear-spin-rev {
+        transform-origin: center;
+        animation: rotateGearRev 2.5s linear infinite;
+      }
+
+      @keyframes beltDash {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -32; }
+      }
+      .belt-moving {
+        stroke-dasharray: 8 8;
+        animation: beltDash 0.8s linear infinite;
+      }
+
+      /* === SCANNER LASER ANIMATION === */
+      @keyframes laserScan {
+        0%, 100% { transform: translateY(0); opacity: 0.7; }
+        50% { transform: translateY(85px); opacity: 1; }
+      }
+      .laser-beam {
+        animation: laserScan 1.5s ease-in-out infinite;
+      }
+
+      /* === WEICHE (DIVERTER) SWITCH ARM ANIMATION === */
+      @keyframes switchArm {
+        0%, 10% { transform: rotate(-24deg); }    /* Top lane */
+        30%, 45% { transform: rotate(0deg); }      /* Middle lane */
+        65%, 80% { transform: rotate(24deg); }     /* Bottom lane */
+        95%, 100% { transform: rotate(-24deg); }
+      }
+      .diverter-arm {
+        transform-origin: 430px 285px;
+        animation: switchArm 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      /* === FOLDER PIPELINE ANIMATIONS (6s loop for full 3-color sequence) === */
+      
+      /* Folder 1: BLUE (Top Track -> Press 1 -> Blue Barrel) */
+      @keyframes blueFolderJourney {
+        0% {
+          /* Chute drop */
+          transform: translate(105px, 90px) scale(0.6) rotate(-15deg);
+          opacity: 0;
+        }
+        3% {
+          transform: translate(105px, 150px) scale(0.9) rotate(5deg);
+          opacity: 1;
+        }
+        8% {
+          /* Land on intake ramp & curve to conveyor */
+          transform: translate(110px, 235px) scale(1) rotate(0deg);
+        }
+        13% {
+          /* On main conveyor */
+          transform: translate(160px, 270px);
+        }
+        25% {
+          /* Pass scanner */
+          transform: translate(340px, 270px);
+        }
+        33% {
+          /* Reach diverter switch */
+          transform: translate(430px, 270px);
+        }
+        44% {
+          /* Diverge to top track */
+          transform: translate(520px, 160px);
+        }
+        54% {
+          /* Approach Press 1 */
+          transform: translate(660px, 160px) scale(1);
+          opacity: 1;
+        }
+        56% {
+          /* Crushed under press! */
+          transform: translate(675px, 168px) scale(1.1, 0.15);
+          opacity: 0.9;
+        }
+        58% {
+          /* Dissolves into juice */
+          transform: translate(675px, 168px) scale(0.2, 0.05);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(675px, 168px) scale(0);
+          opacity: 0;
+        }
+      }
+      .folder-anim-blue {
+        animation: blueFolderJourney 6s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+      }
+
+      /* Folder 2: GREEN (Middle Track -> Press 2 -> Green Barrel, delayed 2s) */
+      @keyframes greenFolderJourney {
+        0%, 33.33% {
+          transform: translate(105px, 90px) scale(0.6) rotate(-15deg);
+          opacity: 0;
+        }
+        36.33% {
+          transform: translate(105px, 150px) scale(0.9) rotate(5deg);
+          opacity: 1;
+        }
+        41.33% {
+          transform: translate(110px, 235px) scale(1) rotate(0deg);
+        }
+        46.33% {
+          transform: translate(160px, 270px);
+        }
+        58.33% {
+          transform: translate(340px, 270px);
+        }
+        66.33% {
+          /* Diverter straight through */
+          transform: translate(430px, 270px);
+        }
+        77.33% {
+          transform: translate(520px, 270px);
+        }
+        87.33% {
+          transform: translate(660px, 270px) scale(1);
+          opacity: 1;
+        }
+        89.33% {
+          /* Crushed */
+          transform: translate(675px, 278px) scale(1.1, 0.15);
+          opacity: 0.9;
+        }
+        91.33% {
+          transform: translate(675px, 278px) scale(0.2, 0.05);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(675px, 278px) scale(0);
+          opacity: 0;
+        }
+      }
+      .folder-anim-green {
+        animation: greenFolderJourney 6s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+      }
+
+      /* Folder 3: AMBER (Bottom Track -> Press 3 -> Amber Barrel, delayed 4s) */
+      @keyframes amberFolderJourney {
+        0%, 66.66% {
+          transform: translate(105px, 90px) scale(0.6) rotate(-15deg);
+          opacity: 0;
+        }
+        69.66% {
+          transform: translate(105px, 150px) scale(0.9) rotate(5deg);
+          opacity: 1;
+        }
+        74.66% {
+          transform: translate(110px, 235px) scale(1) rotate(0deg);
+        }
+        79.66% {
+          transform: translate(160px, 270px);
+        }
+        91.66% {
+          transform: translate(340px, 270px);
+        }
+        99.99% {
+          transform: translate(430px, 270px);
+        }
+      }
+      @keyframes amberFolderJourneyWrap {
+        0% {
+          transform: translate(430px, 270px);
+          opacity: 1;
+        }
+        11% {
+          /* Diverge to bottom track */
+          transform: translate(520px, 380px);
+          opacity: 1;
+        }
+        21% {
+          transform: translate(660px, 380px) scale(1);
+          opacity: 1;
+        }
+        23% {
+          /* Crushed */
+          transform: translate(675px, 388px) scale(1.1, 0.15);
+          opacity: 0.9;
+        }
+        25% {
+          transform: translate(675px, 388px) scale(0.2, 0.05);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(675px, 388px) scale(0);
+          opacity: 0;
+        }
+      }
+      .folder-anim-amber-a {
+        animation: amberFolderJourney 6s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+      }
+      .folder-anim-amber-b {
+        animation: amberFolderJourneyWrap 6s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+      }
+
+      /* === HYDRAULIC PRESS STAMP ANIMATIONS === */
+      @keyframes pressStampTop {
+        0%, 53% { transform: translateY(0); }
+        56% { transform: translateY(32px); } /* Slam down on folder! */
+        58% { transform: translateY(32px); } /* Hold compression */
+        64%, 100% { transform: translateY(0); } /* Retract */
+      }
+      .piston-top {
+        animation: pressStampTop 6s cubic-bezier(0.1, 0.9, 0.2, 1) infinite;
+      }
+
+      @keyframes pressStampMid {
+        0%, 86.33% { transform: translateY(0); }
+        89.33% { transform: translateY(32px); }
+        91.33% { transform: translateY(32px); }
+        97.33%, 100% { transform: translateY(0); }
+      }
+      .piston-mid {
+        animation: pressStampMid 6s cubic-bezier(0.1, 0.9, 0.2, 1) infinite;
+      }
+
+      @keyframes pressStampBot {
+        0%, 20% { transform: translateY(0); }
+        23% { transform: translateY(32px); }
+        25% { transform: translateY(32px); }
+        31%, 100% { transform: translateY(0); }
+      }
+      .piston-bot {
+        animation: pressStampBot 6s cubic-bezier(0.1, 0.9, 0.2, 1) infinite;
+      }
+
+      /* === IMPACT FLASH & SPARKS === */
+      @keyframes sparkFlashTop {
+        0%, 55% { opacity: 0; transform: scale(0.3); }
+        56% { opacity: 1; transform: scale(1.3); }
+        59%, 100% { opacity: 0; transform: scale(1.6); }
+      }
+      .spark-top {
+        transform-origin: 700px 185px;
+        animation: sparkFlashTop 6s ease-out infinite;
+      }
+
+      @keyframes sparkFlashMid {
+        0%, 88.33% { opacity: 0; transform: scale(0.3); }
+        89.33% { opacity: 1; transform: scale(1.3); }
+        92.33%, 100% { opacity: 0; transform: scale(1.6); }
+      }
+      .spark-mid {
+        transform-origin: 700px 295px;
+        animation: sparkFlashMid 6s ease-out infinite;
+      }
+
+      @keyframes sparkFlashBot {
+        0%, 22% { opacity: 0; transform: scale(0.3); }
+        23% { opacity: 1; transform: scale(1.3); }
+        26%, 100% { opacity: 0; transform: scale(1.6); }
+      }
+      .spark-bot {
+        transform-origin: 700px 405px;
+        animation: sparkFlashBot 6s ease-out infinite;
+      }
+
+      /* === JUICE FLOW THROUGH PIPES === */
+      @keyframes liquidFlowBlue {
+        0%, 55% { stroke-dashoffset: 200; opacity: 0.3; }
+        57% { opacity: 1; }
+        68% { stroke-dashoffset: 0; opacity: 1; }
+        74%, 100% { opacity: 0.4; }
+      }
+      .pipe-flow-blue {
+        stroke-dasharray: 20 10;
+        animation: liquidFlowBlue 6s linear infinite;
+      }
+
+      @keyframes liquidFlowGreen {
+        0%, 88.33% { stroke-dashoffset: 200; opacity: 0.3; }
+        90.33% { opacity: 1; }
+        99.99% { stroke-dashoffset: 0; opacity: 1; }
+        5%, 100% { opacity: 0.4; }
+      }
+      .pipe-flow-green {
+        stroke-dasharray: 20 10;
+        animation: liquidFlowGreen 6s linear infinite;
+      }
+
+      @keyframes liquidFlowAmber {
+        0%, 22% { stroke-dashoffset: 200; opacity: 0.3; }
+        24% { opacity: 1; }
+        35% { stroke-dashoffset: 0; opacity: 1; }
+        41%, 100% { opacity: 0.4; }
+      }
+      .pipe-flow-amber {
+        stroke-dasharray: 20 10;
+        animation: liquidFlowAmber 6s linear infinite;
+      }
+
+      /* === LIQUID SURFACE WAVE IN BARRELS === */
+      @keyframes sloshWave {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(-30px); }
+        100% { transform: translateX(0); }
+      }
+      .liquid-wave {
+        animation: sloshWave 3s ease-in-out infinite;
+      }
+
+      /* === RISING CARBONATION / JUICE BUBBLES === */
+      @keyframes bubbleRise1 {
+        0% { transform: translateY(0); opacity: 0; }
+        30% { opacity: 0.9; }
+        80% { opacity: 0.8; }
+        100% { transform: translateY(-40px); opacity: 0; }
+      }
+      @keyframes bubbleRise2 {
+        0% { transform: translateY(0); opacity: 0; }
+        40% { opacity: 0.9; }
+        85% { opacity: 0.8; }
+        100% { transform: translateY(-48px); opacity: 0; }
+      }
+      .bubble-1 { animation: bubbleRise1 2.2s ease-in infinite; }
+      .bubble-2 { animation: bubbleRise2 2.8s ease-in infinite 0.9s; }
+      .bubble-3 { animation: bubbleRise1 2.5s ease-in infinite 1.4s; }
+
+      /* === PULSE GLOWS === */
+      @keyframes pulseNeon {
+        0%, 100% { opacity: 0.65; }
+        50% { opacity: 1; }
+      }
+      .glow-pulse { animation: pulseNeon 2s ease-in-out infinite; }
+
+      @keyframes steamPuff {
+        0% { opacity: 0; transform: translateY(0) scale(0.6); }
+        40% { opacity: 0.7; }
+        100% { opacity: 0; transform: translateY(-24px) scale(1.4); }
+      }
+      .steam-puff-top { animation: steamPuff 6s ease-out infinite 3.5s; }
+      .steam-puff-mid { animation: steamPuff 6s ease-out infinite 5.5s; }
+      .steam-puff-bot { animation: steamPuff 6s ease-out infinite 1.5s; }
+
+      /* Drips from barrels */
+      @keyframes dripFall {
+        0% { transform: translateY(0); opacity: 1; }
+        70% { transform: translateY(22px); opacity: 0.9; }
+        100% { transform: translateY(30px); opacity: 0; }
+      }
+      .drip-anim-1 { animation: dripFall 1.6s cubic-bezier(0.4, 0, 1, 1) infinite; }
+      .drip-anim-2 { animation: dripFall 1.9s cubic-bezier(0.4, 0, 1, 1) infinite 0.7s; }
+      .drip-anim-3 { animation: dripFall 1.7s cubic-bezier(0.4, 0, 1, 1) infinite 1.2s; }
+    
+]]></style>
+
+    <!-- Filters for High-End Glow + Depth -->
+    <filter id="neonGlowBlue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neonGlowGreen" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neonGlowAmber" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neonGlowPurple" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="dropShadowDark" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A12"/>
+      <stop offset="50%" stop-color="#0C1222"/>
+      <stop offset="100%" stop-color="#080C16"/>
+    </linearGradient>
+
+    <!-- Blueprint Grid Pattern -->
+    <pattern id="techGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E293B" stroke-width="0.75" stroke-opacity="0.4"/>
+      <circle cx="0" cy="0" r="1" fill="#38BDF8" fill-opacity="0.3"/>
+    </pattern>
+
+    <!-- Hazard Caution Stripes for Chute -->
+    <pattern id="hazardStripe" width="20" height="20" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="10" height="20" fill="#F59E0B"/>
+      <rect x="10" y="0" width="10" height="20" fill="#1E293B"/>
+    </pattern>
+
+    <!-- Metallic + Machine Gradients -->
+    <linearGradient id="metalDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <linearGradient id="metalLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+
+    <linearGradient id="chromePiston" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#F8FAFC"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+
+    <!-- Conveyor Track Gradient -->
+    <linearGradient id="beltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="30%" stop-color="#1E293B"/>
+      <stop offset="70%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+
+    <!-- Liquid + Glow Gradients -->
+    <!-- Blue Juice -->
+    <linearGradient id="juiceBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="40%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <!-- Green Juice -->
+    <linearGradient id="juiceGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="40%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <!-- Amber Juice -->
+    <linearGradient id="juiceAmberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="40%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <!-- Glass Barrel Reflection Gradient -->
+    <linearGradient id="glassReflect" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="90%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <!-- Laser Scanner Gradient -->
+    <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#E879F9" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#E879F9" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Title Gradient -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <!-- Reusable Symbols / Models -->
+    <!-- Gear Cog -->
+    <g id="gearCog">
+      <circle cx="0" cy="0" r="10" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="4" fill="#0F172A"/>
+      <path d="M-2 -13 H2 V-10 H-2 Z M-2 10 H2 V13 H-2 Z M-13 -2 V2 H-10 V-2 Z M10 -2 V2 H13 V-2 Z M-9 -9 L-6 -6 M6 6 L9 9 M-9 9 L-6 6 M6 -6 L9 -9" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Folder Template: Blue -->
+    <g id="folderBlue">
+      <g filter="url(#dropShadowDark)">
+        <!-- Back Tab -->
+        <path d="M 0 6 C 0 3.5 2 1.5 4.5 1.5 L 14 1.5 L 18 5.5 L 35.5 5.5 C 38 5.5 40 7.5 40 10 L 40 30 C 40 32.5 38 34.5 35.5 34.5 L 4.5 34.5 C 2 34.5 0 32.5 0 30 Z" fill="#0284C7"/>
+        <!-- Sheet of Paper inside -->
+        <rect x="5" y="4" width="30" height="22" rx="2" fill="#F8FAFC"/>
+        <line x1="9" y1="9" x2="25" y2="9" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="9" y1="13" x2="31" y2="13" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="9" y1="17" x2="22" y2="17" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Front Folder Flap -->
+        <path d="M 0 10 C 0 8 1.5 6.5 3.5 6.5 L 36.5 6.5 C 38.5 6.5 40 8 40 10 L 40 30 C 40 32.5 38 34.5 35.5 34.5 L 4.5 34.5 C 2 34.5 0 32.5 0 30 Z" fill="#38BDF8"/>
+        <!-- Folder Label Badge -->
+        <rect x="6" y="20" width="18" height="8" rx="2" fill="#0369A1"/>
+        <text x="15" y="26" font-family="'JetBrains Mono', monospace" font-size="5.5" font-weight="700" fill="#E0F2FE" text-anchor="middle">.LOG</text>
+      </g>
+    </g>
+
+    <!-- Folder Template: Green -->
+    <g id="folderGreen">
+      <g filter="url(#dropShadowDark)">
+        <path d="M 0 6 C 0 3.5 2 1.5 4.5 1.5 L 14 1.5 L 18 5.5 L 35.5 5.5 C 38 5.5 40 7.5 40 10 L 40 30 C 40 32.5 38 34.5 35.5 34.5 L 4.5 34.5 C 2 34.5 0 32.5 0 30 Z" fill="#047857"/>
+        <rect x="5" y="4" width="30" height="22" rx="2" fill="#F8FAFC"/>
+        <line x1="9" y1="9" x2="25" y2="9" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="9" y1="13" x2="31" y2="13" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="9" y1="17" x2="22" y2="17" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 0 10 C 0 8 1.5 6.5 3.5 6.5 L 36.5 6.5 C 38.5 6.5 40 8 40 10 L 40 30 C 40 32.5 38 34.5 35.5 34.5 L 4.5 34.5 C 2 34.5 0 32.5 0 30 Z" fill="#34D399"/>
+        <rect x="6" y="20" width="18" height="8" rx="2" fill="#065F46"/>
+        <text x="15" y="26" font-family="'JetBrains Mono', monospace" font-size="5.5" font-weight="700" fill="#ECFDF5" text-anchor="middle">.DOC</text>
+      </g>
+    </g>
+
+    <!-- Folder Template: Amber -->
+    <g id="folderAmber">
+      <g filter="url(#dropShadowDark)">
+        <path d="M 0 6 C 0 3.5 2 1.5 4.5 1.5 L 14 1.5 L 18 5.5 L 35.5 5.5 C 38 5.5 40 7.5 40 10 L 40 30 C 40 32.5 38 34.5 35.5 34.5 L 4.5 34.5 C 2 34.5 0 32.5 0 30 Z" fill="#B45309"/>
+        <rect x="5" y="4" width="30" height="22" rx="2" fill="#F8FAFC"/>
+        <line x1="9" y1="9" x2="25" y2="9" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="9" y1="13" x2="31" y2="13" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="9" y1="17" x2="22" y2="17" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 0 10 C 0 8 1.5 6.5 3.5 6.5 L 36.5 6.5 C 38.5 6.5 40 8 40 10 L 40 30 C 40 32.5 38 34.5 35.5 34.5 L 4.5 34.5 C 2 34.5 0 32.5 0 30 Z" fill="#FBBF24"/>
+        <rect x="6" y="20" width="18" height="8" rx="2" fill="#78350F"/>
+        <text x="15" y="26" font-family="'JetBrains Mono', monospace" font-size="5.5" font-weight="700" fill="#FEF3C7" text-anchor="middle">.CSV</text>
+      </g>
+    </g>
+
+    <!-- Hydraulic Press Unit Template -->
+    <g id="pressUnit">
+      <!-- Frame Structure -->
+      <rect x="0" y="0" width="60" height="90" rx="4" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5"/>
+      <!-- Top Pneumatic Cylinder -->
+      <rect x="18" y="6" width="24" height="26" rx="2" fill="url(#metalLight)" stroke="#64748B" stroke-width="1"/>
+      <line x1="22" y1="12" x2="38" y2="12" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="22" y1="18" x2="38" y2="18" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="22" y1="24" x2="38" y2="24" stroke="#94A3B8" stroke-width="1"/>
+      <!-- Pressure Gauge Dial -->
+      <circle cx="48" cy="18" r="7" fill="#0F172A" stroke="#64748B" stroke-width="1"/>
+      <path d="M 48 18 L 52 14" stroke="#EF4444" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="48" cy="18" r="1.5" fill="#FFFFFF"/>
+      <!-- Side Hydraulic Tubes -->
+      <path d="M 12 18 C 6 18 6 38 12 44" fill="none" stroke="#64748B" stroke-width="2.5"/>
+      <!-- Press Chamber Opening -->
+      <rect x="8" y="38" width="44" height="42" fill="#070A12" rx="2" stroke="#334155" stroke-width="1"/>
+      <!-- Heavy Base Anvil -->
+      <rect x="4" y="78" width="52" height="8" rx="2" fill="url(#metalLight)" stroke="#64748B" stroke-width="1"/>
+    </g>
+
+    <!-- Liquid Wave Path Snippet -->
+    <path id="wavePath" d="M 0 0 C 20 -4 40 4 60 0 C 80 -4 100 4 120 0 C 140 -4 160 4 180 0 C 200 -4 220 4 240 0 L 240 70 L 0 70 Z"/>
+  </defs>
+
+  <!-- ==================== BACKGROUND ==================== -->
+  <rect width="1200" height="520" fill="url(#bgGrad)"/>
+  <rect width="1200" height="520" fill="url(#techGrid)"/>
+
+  <!-- Ambient Glow Orbs -->
+  <circle cx="120" cy="200" r="160" fill="#38BDF8" fill-opacity="0.06" filter="url(#neonGlowBlue)"/>
+  <circle cx="450" cy="280" r="180" fill="#A855F7" fill-opacity="0.05" filter="url(#neonGlowPurple)"/>
+  <circle cx="980" cy="280" r="220" fill="#34D399" fill-opacity="0.06" filter="url(#neonGlowGreen)"/>
+
+  <!-- Decorative Border Frame -->
+  <rect x="15" y="15" width="1170" height="490" rx="14" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="18" y="18" width="1164" height="484" rx="11" fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.15"/>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <g transform="translate(35, 30)">
+    <!-- Main Title -->
+    <text x="0" y="24" class="tech-title">file-collect-sort-action</text>
+    <text x="350" y="24" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#64748B">/</text>
+    <text x="365" y="24" class="tech-subtitle" fill="url(#titleGrad)">ACTION PIPELINE FACTORY</text>
+
+    <!-- Pipeline Step Badges -->
+    <g transform="translate(620, 2)">
+      <!-- Step 1: Collect -->
+      <rect x="0" y="0" width="105" height="26" rx="13" fill="#0C2340" stroke="#0284C7" stroke-width="1.2"/>
+      <circle cx="13" cy="13" r="4" fill="#38BDF8" class="glow-pulse"/>
+      <text x="24" y="17" class="badge-text" fill="#38BDF8">01 COLLECT</text>
+
+      <!-- Arrow 1 -->
+      <path d="M 114 13 L 122 13 M 119 9 L 123 13 L 119 17" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Step 2: Sort -->
+      <rect x="132" y="0" width="88" height="26" rx="13" fill="#241442" stroke="#9333EA" stroke-width="1.2"/>
+      <circle cx="145" cy="13" r="4" fill="#C084FC" class="glow-pulse"/>
+      <text x="156" y="17" class="badge-text" fill="#C084FC">02 SORT</text>
+
+      <!-- Arrow 2 -->
+      <path d="M 229 13 L 237 13 M 234 9 L 238 13 L 234 17" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Step 3: Action (Juice) -->
+      <rect x="247" y="0" width="165" height="26" rx="13" fill="#2E1B05" stroke="#D97706" stroke-width="1.2"/>
+      <circle cx="260" cy="13" r="4" fill="#FBBF24" class="glow-pulse"/>
+      <text x="271" y="17" class="badge-text" fill="#FBBF24">03 ACTION (SAFT)</text>
+    </g>
+
+    <!-- Status Indicator Right -->
+    <g transform="translate(1040, 2)">
+      <rect x="0" y="0" width="90" height="26" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <circle cx="12" cy="13" r="3.5" fill="#10B981"/>
+      <text x="22" y="17" class="label-text" fill="#10B981">LIVE 60FPS</text>
+    </g>
+
+    <!-- Header Divider Line -->
+    <line x1="0" y1="42" x2="1130" y2="42" stroke="#1E293B" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== FACTORY STAGE ==================== -->
+
+  <!-- ==================================================== -->
+  <!-- 1. COLLECT ZONE (Left: Chute / Hopper) -->
+  <!-- ==================================================== -->
+  <g id="collect-zone">
+    <!-- Zone Background Title Tag -->
+    <rect x="45" y="88" width="140" height="20" rx="4" fill="#0C1F38" stroke="#0284C7" stroke-width="1"/>
+    <text x="55" y="102" class="label-text" fill="#38BDF8">📥 01 // INPUT CHUTE</text>
+
+    <!-- Overhead Chute / Hopper Structure -->
+    <g transform="translate(75, 115)">
+      <!-- Chute Top Funnel -->
+      <path d="M 0 0 L 80 0 L 60 45 L 20 45 Z" fill="url(#metalDark)" stroke="#475569" stroke-width="2"/>
+      <!-- Hazard Caution Stripe on Chute Rim -->
+      <path d="M 5 6 L 75 6 L 70 18 L 10 18 Z" fill="url(#hazardStripe)" opacity="0.9"/>
+      
+      <!-- Chute Neck / Guide Channel -->
+      <rect x="20" y="45" width="40" height="75" fill="#0A0E17" stroke="#334155" stroke-width="2"/>
+      <line x1="20" y1="65" x2="60" y2="65" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="20" y1="85" x2="60" y2="85" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="20" y1="105" x2="60" y2="105" stroke="#1E293B" stroke-width="1.5"/>
+
+      <!-- Intake Photo-Eye Sensors -->
+      <circle cx="16" cy="70" r="3" fill="#EF4444" class="glow-pulse"/>
+      <circle cx="64" cy="70" r="3" fill="#10B981" class="glow-pulse"/>
+      <line x1="20" y1="70" x2="60" y2="70" stroke="#EF4444" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.6"/>
+
+      <!-- Bottom Curved Ejection Slide onto Conveyor -->
+      <path d="M 20 120 Q 20 160 70 160 L 95 160" fill="none" stroke="#475569" stroke-width="4"/>
+      <path d="M 60 120 Q 60 142 85 142 L 95 142" fill="none" stroke="#334155" stroke-width="2"/>
+    </g>
+
+    <!-- Chute Support Truss -->
+    <line x1="70" y1="115" x2="35" y2="350" stroke="#1E293B" stroke-width="2.5"/>
+    <line x1="160" y1="115" x2="160" y2="240" stroke="#1E293B" stroke-width="2"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 2. PRIMARY FEED CONVEYOR (Middle-Left) -->
+  <!-- ==================================================== -->
+  <g id="main-conveyor">
+    <!-- Conveyor Track Bed -->
+    <rect x="160" y="280" width="280" height="22" rx="4" fill="url(#beltGrad)" stroke="#334155" stroke-width="2"/>
+    <!-- Animated Belt Texture -->
+    <line x1="165" y1="284" x2="435" y2="284" stroke="#64748B" stroke-width="3" class="belt-moving"/>
+    <line x1="165" y1="298" x2="435" y2="298" stroke="#334155" stroke-width="2" class="belt-moving"/>
+
+    <!-- Rotating Gear Cogs -->
+    <g transform="translate(180, 291)" class="gear-spin"><use href="#gearCog"/></g>
+    <g transform="translate(240, 291)" class="gear-spin-rev"><use href="#gearCog"/></g>
+    <g transform="translate(300, 291)" class="gear-spin"><use href="#gearCog"/></g>
+    <g transform="translate(360, 291)" class="gear-spin-rev"><use href="#gearCog"/></g>
+    <g transform="translate(420, 291)" class="gear-spin"><use href="#gearCog"/></g>
+
+    <!-- Conveyor Legs / Stands -->
+    <rect x="195" y="302" width="12" height="150" fill="url(#metalDark)" stroke="#1E293B" stroke-width="1.5"/>
+    <rect x="295" y="302" width="12" height="150" fill="url(#metalDark)" stroke="#1E293B" stroke-width="1.5"/>
+    <rect x="395" y="302" width="12" height="150" fill="url(#metalDark)" stroke="#1E293B" stroke-width="1.5"/>
+    <!-- Floor Base Plates -->
+    <rect x="185" y="448" width="32" height="8" rx="2" fill="#334155"/>
+    <rect x="285" y="448" width="32" height="8" rx="2" fill="#334155"/>
+    <rect x="385" y="448" width="32" height="8" rx="2" fill="#334155"/>
+
+    <!-- Motor Unit with Heat Fins -->
+    <rect x="215" y="315" width="40" height="30" rx="3" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+    <line x1="220" y1="322" x2="250" y2="322" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="220" y1="327" x2="250" y2="327" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="220" y1="332" x2="250" y2="332" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="220" y1="337" x2="250" y2="337" stroke="#64748B" stroke-width="1.5"/>
+    <circle cx="248" cy="340" r="2.5" fill="#10B981"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 3. OPTICAL SCANNER ARCH (Sensor / Triage) -->
+  <!-- ==================================================== -->
+  <g id="scanner-arch" transform="translate(325, 185)">
+    <!-- Arch Frame -->
+    <path d="M 0 95 L 0 10 C 0 4 4 0 10 0 L 40 0 C 46 0 50 4 50 10 L 50 95" fill="none" stroke="url(#metalDark)" stroke-width="10"/>
+    <path d="M 0 95 L 0 10 C 0 4 4 0 10 0 L 40 0 C 46 0 50 4 50 10 L 50 95" fill="none" stroke="#A855F7" stroke-width="1.5" stroke-opacity="0.8"/>
+
+    <!-- Top Digital Sensor HUD -->
+    <rect x="5" y="-14" width="40" height="18" rx="3" fill="#180B2B" stroke="#9333EA" stroke-width="1"/>
+    <text x="25" y="-2" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700" fill="#E879F9" text-anchor="middle">OPTIC SCAN</text>
+
+    <!-- Animated Laser Scan Beam -->
+    <rect x="5" y="10" width="40" height="5" fill="url(#laserGrad)" filter="url(#neonGlowPurple)" class="laser-beam"/>
+
+    <!-- Sensor LEDs -->
+    <circle cx="10" cy="20" r="2" fill="#38BDF8" class="glow-pulse"/>
+    <circle cx="10" cy="45" r="2" fill="#34D399" class="glow-pulse"/>
+    <circle cx="10" cy="70" r="2" fill="#FBBF24" class="glow-pulse"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 4. SORT / WEICHE (DIVERTER SWITCH + 3 LANES) -->
+  <!-- ==================================================== -->
+  <g id="sort-zone">
+    <!-- Zone Tag -->
+    <rect x="420" y="88" width="130" height="20" rx="4" fill="#241442" stroke="#9333EA" stroke-width="1"/>
+    <text x="430" y="102" class="label-text" fill="#C084FC">🔀 02 // SORT WEICHE</text>
+
+    <!-- Branching Tracks Behind (Conveyor Belts) -->
+    <!-- Lane 1: TOP (Blue Track, y = 175) -->
+    <path d="M 430 280 C 470 280 480 175 530 175 L 670 175" fill="none" stroke="url(#beltGrad)" stroke-width="18"/>
+    <path d="M 430 280 C 470 280 480 175 530 175 L 670 175" fill="none" stroke="#0284C7" stroke-width="2.5" class="belt-moving"/>
+    <line x1="530" y1="175" x2="670" y2="175" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="4 6"/>
+    <!-- Lane 1 Gears -->
+    <g transform="translate(560, 175)" class="gear-spin"><use href="#gearCog"/></g>
+    <g transform="translate(620, 175)" class="gear-spin-rev"><use href="#gearCog"/></g>
+
+    <!-- Lane 2: MIDDLE (Green Track, y = 285) -->
+    <path d="M 430 285 L 670 285" fill="none" stroke="url(#beltGrad)" stroke-width="18"/>
+    <path d="M 430 285 L 670 285" fill="none" stroke="#059669" stroke-width="2.5" class="belt-moving"/>
+    <line x1="440" y1="285" x2="670" y2="285" stroke="#34D399" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="4 6"/>
+    <!-- Lane 2 Gears -->
+    <g transform="translate(530, 285)" class="gear-spin"><use href="#gearCog"/></g>
+    <g transform="translate(600, 285)" class="gear-spin-rev"><use href="#gearCog"/></g>
+
+    <!-- Lane 3: BOTTOM (Amber Track, y = 395) -->
+    <path d="M 430 290 C 470 290 480 395 530 395 L 670 395" fill="none" stroke="url(#beltGrad)" stroke-width="18"/>
+    <path d="M 430 290 C 470 290 480 395 530 395 L 670 395" fill="none" stroke="#D97706" stroke-width="2.5" class="belt-moving"/>
+    <line x1="530" y1="395" x2="670" y2="395" stroke="#FBBF24" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="4 6"/>
+    <!-- Lane 3 Gears -->
+    <g transform="translate(560, 395)" class="gear-spin"><use href="#gearCog"/></g>
+    <g transform="translate(620, 395)" class="gear-spin-rev"><use href="#gearCog"/></g>
+
+    <!-- Structural Supports for Branching Tracks -->
+    <line x1="550" y1="184" x2="550" y2="448" stroke="#1E293B" stroke-width="2"/>
+    <line x1="630" y1="184" x2="630" y2="448" stroke="#1E293B" stroke-width="2"/>
+
+    <!-- Mechanical Diverter Flapper Arm (Weiche) -->
+    <g id="weiche-arm" class="diverter-arm">
+      <!-- Rotating Pivot Base -->
+      <circle cx="430" cy="285" r="14" fill="url(#metalLight)" stroke="#9333EA" stroke-width="2"/>
+      <circle cx="430" cy="285" r="6" fill="#0F172A"/>
+      <!-- Guide Rail Blade -->
+      <polygon points="430,281 485,278 488,285 485,292 430,289" fill="url(#metalLight)" stroke="#C084FC" stroke-width="1.5"/>
+      <!-- Arrow on Blade -->
+      <path d="M 445 285 L 472 285 M 466 281 L 472 285 L 466 289" stroke="#9333EA" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="478" cy="285" r="2.5" fill="#E879F9" class="glow-pulse"/>
+    </g>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 5. MOVING FOLDERS ON TRACKS (Animated Journey) -->
+  <!-- ==================================================== -->
+  <!-- Blue Folder Path -->
+  <g class="folder-anim-blue">
+    <use href="#folderBlue"/>
+  </g>
+
+  <!-- Green Folder Path -->
+  <g class="folder-anim-green">
+    <use href="#folderGreen"/>
+  </g>
+
+  <!-- Amber Folder Path (2-part looped keyframes) -->
+  <g class="folder-anim-amber-a">
+    <use href="#folderAmber"/>
+  </g>
+  <g class="folder-anim-amber-b">
+    <use href="#folderAmber"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 6. ACTION PRESSES (TRIPLE HYDRAULIC CRUSHERS) -->
+  <!-- ==================================================== -->
+  <g id="presses-zone">
+    <!-- Zone Tag -->
+    <rect x="670" y="88" width="130" height="20" rx="4" fill="#2E1B05" stroke="#D97706" stroke-width="1"/>
+    <text x="680" y="102" class="label-text" fill="#FBBF24">⚙️ 03 // PRESSE</text>
+
+    <!-- === PRESS 1 (TOP / BLUE, y = 130) === -->
+    <g transform="translate(670, 130)">
+      <use href="#pressUnit"/>
+      <!-- Animated Descending Piston Stamp -->
+      <g class="piston-top">
+        <rect x="25" y="28" width="10" height="26" fill="url(#chromePiston)" stroke="#64748B" stroke-width="1"/>
+        <rect x="12" y="52" width="36" height="12" rx="2" fill="url(#metalLight)" stroke="#0284C7" stroke-width="1.5"/>
+        <line x1="14" y1="62" x2="46" y2="62" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- Steam Release Puff -->
+      <text x="30" y="8" font-size="14" class="steam-puff-top">💨</text>
+    </g>
+    <!-- Press 1 Impact Sparks + Flash -->
+    <g class="spark-top" filter="url(#neonGlowBlue)">
+      <circle cx="700" cy="185" r="18" fill="#38BDF8" fill-opacity="0.8"/>
+      <path d="M 685 185 L 715 185 M 700 170 L 700 200 M 690 175 L 710 195 M 690 195 L 710 175" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+
+    <!-- === PRESS 2 (MIDDLE / GREEN, y = 240) === -->
+    <g transform="translate(670, 240)">
+      <use href="#pressUnit"/>
+      <!-- Animated Descending Piston Stamp -->
+      <g class="piston-mid">
+        <rect x="25" y="28" width="10" height="26" fill="url(#chromePiston)" stroke="#64748B" stroke-width="1"/>
+        <rect x="12" y="52" width="36" height="12" rx="2" fill="url(#metalLight)" stroke="#059669" stroke-width="1.5"/>
+        <line x1="14" y1="62" x2="46" y2="62" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- Steam Release Puff -->
+      <text x="30" y="8" font-size="14" class="steam-puff-mid">💨</text>
+    </g>
+    <!-- Press 2 Impact Sparks + Flash -->
+    <g class="spark-mid" filter="url(#neonGlowGreen)">
+      <circle cx="700" cy="295" r="18" fill="#34D399" fill-opacity="0.8"/>
+      <path d="M 685 295 L 715 295 M 700 280 L 700 310 M 690 285 L 710 305 M 690 305 L 710 285" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+
+    <!-- === PRESS 3 (BOTTOM / AMBER, y = 350) === -->
+    <g transform="translate(670, 350)">
+      <use href="#pressUnit"/>
+      <!-- Animated Descending Piston Stamp -->
+      <g class="piston-bot">
+        <rect x="25" y="28" width="10" height="26" fill="url(#chromePiston)" stroke="#64748B" stroke-width="1"/>
+        <rect x="12" y="52" width="36" height="12" rx="2" fill="url(#metalLight)" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="14" y1="62" x2="46" y2="62" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- Steam Release Puff -->
+      <text x="30" y="8" font-size="14" class="steam-puff-bot">💨</text>
+    </g>
+    <!-- Press 3 Impact Sparks + Flash -->
+    <g class="spark-bot" filter="url(#neonGlowAmber)">
+      <circle cx="700" cy="405" r="18" fill="#FBBF24" fill-opacity="0.8"/>
+      <path d="M 685 405 L 715 405 M 700 390 L 700 420 M 690 395 L 710 415 M 690 415 L 710 395" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 7. EXTRACTION PIPES + LIQUID FLOW CONDUITS -->
+  <!-- ==================================================== -->
+  <g id="pipes-zone">
+    <!-- Top Pipe (Blue Juice Conduit) -->
+    <!-- Glass Pipe Tube Outer -->
+    <path d="M 730 190 C 780 190 790 155 850 155 L 875 155" fill="none" stroke="#1E293B" stroke-width="12"/>
+    <path d="M 730 190 C 780 190 790 155 850 155 L 875 155" fill="none" stroke="#0F172A" stroke-width="8"/>
+    <!-- Animated Glowing Blue Fluid Pulse -->
+    <path d="M 730 190 C 780 190 790 155 850 155 L 875 155" fill="none" stroke="#38BDF8" stroke-width="5" filter="url(#neonGlowBlue)" class="pipe-flow-blue"/>
+    <circle cx="875" cy="155" r="5" fill="#38BDF8"/>
+
+    <!-- Middle Pipe (Green Juice Conduit) -->
+    <path d="M 730 300 C 780 300 790 265 850 265 L 875 265" fill="none" stroke="#1E293B" stroke-width="12"/>
+    <path d="M 730 300 C 780 300 790 265 850 265 L 875 265" fill="none" stroke="#0F172A" stroke-width="8"/>
+    <path d="M 730 300 C 780 300 790 265 850 265 L 875 265" fill="none" stroke="#34D399" stroke-width="5" filter="url(#neonGlowGreen)" class="pipe-flow-green"/>
+    <circle cx="875" cy="265" r="5" fill="#34D399"/>
+
+    <!-- Bottom Pipe (Amber Juice Conduit) -->
+    <path d="M 730 410 C 780 410 790 375 850 375 L 875 375" fill="none" stroke="#1E293B" stroke-width="12"/>
+    <path d="M 730 410 C 780 410 790 375 850 375 L 875 375" fill="none" stroke="#0F172A" stroke-width="8"/>
+    <path d="M 730 410 C 780 410 790 375 850 375 L 875 375" fill="none" stroke="#FBBF24" stroke-width="5" filter="url(#neonGlowAmber)" class="pipe-flow-amber"/>
+    <circle cx="875" cy="375" r="5" fill="#FBBF24"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 8. 3 SAFTFÄSSER (JUICE STORAGE VATS / ACTION TANKS) -->
+  <!-- ==================================================== -->
+  <g id="vats-zone">
+    <!-- Zone Tag -->
+    <rect x="880" y="88" width="165" height="20" rx="4" fill="#0C2340" stroke="#38BDF8" stroke-width="1"/>
+    <text x="890" y="102" class="label-text" fill="#38BDF8">🧃 3 AKTEN-SAFTFÄSSER (ACTION)</text>
+
+    <!-- ============================================== -->
+    <!-- VAT 1: BLUE AKTEN-SAFT (Extract / Parse) -->
+    <!-- ============================================== -->
+    <g transform="translate(875, 115)" filter="url(#dropShadowDark)">
+      <!-- Vat Metallic Frame -->
+      <rect x="0" y="0" width="180" height="90" rx="8" fill="url(#metalDark)" stroke="#475569" stroke-width="2"/>
+      <!-- Top / Bottom Chrome Bands -->
+      <rect x="0" y="4" width="180" height="8" fill="url(#chromePiston)"/>
+      <rect x="0" y="78" width="180" height="8" fill="url(#chromePiston)"/>
+      <!-- Glass Window Cutout -->
+      <rect x="8" y="16" width="164" height="58" rx="4" fill="#071526" stroke="#0284C7" stroke-width="1.5"/>
+
+      <!-- Liquid Container Mask / Clip -->
+      <g clip-path="url(#vatClip1)">
+        <clipPath id="vatClip1">
+          <rect x="8" y="16" width="164" height="58" rx="4"/>
+        </clipPath>
+
+        <!-- Liquid Base Fill -->
+        <rect x="8" y="30" width="164" height="44" fill="url(#juiceBlueGrad)"/>
+
+        <!-- Animated Sloshing Wave Surface -->
+        <g class="liquid-wave" transform="translate(8, 28)">
+          <use href="#wavePath" fill="#38BDF8" opacity="0.9"/>
+        </g>
+
+        <!-- Rising Carbonation / Extract Bubbles -->
+        <circle cx="30" cy="65" r="2.5" fill="#FFFFFF" class="bubble-1"/>
+        <circle cx="55" cy="68" r="3.5" fill="#E0F2FE" class="bubble-2"/>
+        <circle cx="95" cy="62" r="2" fill="#FFFFFF" class="bubble-3"/>
+        <circle cx="130" cy="66" r="3" fill="#E0F2FE" class="bubble-1"/>
+        <circle cx="150" cy="64" r="2" fill="#FFFFFF" class="bubble-2"/>
+
+        <!-- Glass Highlights / Sheen -->
+        <rect x="8" y="16" width="164" height="58" fill="url(#glassReflect)"/>
+      </g>
+
+      <!-- Front HUD Overlay + Details -->
+      <!-- Title Plate -->
+      <rect x="16" y="20" width="105" height="18" rx="3" fill="#0A192F" fill-opacity="0.8" stroke="#0284C7" stroke-width="1"/>
+      <text x="22" y="33" class="vat-title" fill="#E0F2FE">BLUE SAFT</text>
+      <text x="78" y="33" class="vat-sub" fill="#38BDF8">EXTRACT</text>
+
+      <!-- Fill Gauge Digital Readout -->
+      <rect x="128" y="20" width="36" height="16" rx="3" fill="#031E38" stroke="#38BDF8" stroke-width="1"/>
+      <text x="146" y="32" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800" fill="#38BDF8" text-anchor="middle">88%</text>
+
+      <!-- Sub-Action Description Pill -->
+      <rect x="16" y="54" width="148" height="14" rx="2" fill="#071526" fill-opacity="0.85"/>
+      <text x="22" y="64" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" fill="#94A3B8">ACTION: <tspan fill="#38BDF8">STRUCTURE &amp; PARSE</tspan></text>
+
+      <!-- Dispense Tap Spout + Drip -->
+      <g transform="translate(180, 52)">
+        <rect x="0" y="0" width="8" height="6" fill="url(#chromePiston)"/>
+        <rect x="4" y="6" width="4" height="6" fill="url(#chromePiston)"/>
+        <circle cx="6" cy="14" r="2.5" fill="#38BDF8" class="drip-anim-1" filter="url(#neonGlowBlue)"/>
+      </g>
+    </g>
+
+    <!-- ============================================== -->
+    <!-- VAT 2: GREEN AKTEN-SAFT (Transform / Move) -->
+    <!-- ============================================== -->
+    <g transform="translate(875, 225)" filter="url(#dropShadowDark)">
+      <rect x="0" y="0" width="180" height="90" rx="8" fill="url(#metalDark)" stroke="#475569" stroke-width="2"/>
+      <rect x="0" y="4" width="180" height="8" fill="url(#chromePiston)"/>
+      <rect x="0" y="78" width="180" height="8" fill="url(#chromePiston)"/>
+      <rect x="8" y="16" width="164" height="58" rx="4" fill="#041E15" stroke="#059669" stroke-width="1.5"/>
+
+      <g clip-path="url(#vatClip2)">
+        <clipPath id="vatClip2">
+          <rect x="8" y="16" width="164" height="58" rx="4"/>
+        </clipPath>
+
+        <rect x="8" y="26" width="164" height="48" fill="url(#juiceGreenGrad)"/>
+
+        <g class="liquid-wave" transform="translate(8, 24)">
+          <use href="#wavePath" fill="#34D399" opacity="0.9"/>
+        </g>
+
+        <circle cx="35" cy="65" r="2" fill="#FFFFFF" class="bubble-2"/>
+        <circle cx="60" cy="68" r="3.5" fill="#ECFDF5" class="bubble-1"/>
+        <circle cx="105" cy="63" r="2.5" fill="#FFFFFF" class="bubble-3"/>
+        <circle cx="140" cy="67" r="3" fill="#ECFDF5" class="bubble-2"/>
+
+        <rect x="8" y="16" width="164" height="58" fill="url(#glassReflect)"/>
+      </g>
+
+      <rect x="16" y="20" width="105" height="18" rx="3" fill="#04271C" fill-opacity="0.8" stroke="#059669" stroke-width="1"/>
+      <text x="22" y="33" class="vat-title" fill="#ECFDF5">GREEN SAFT</text>
+      <text x="84" y="33" class="vat-sub" fill="#34D399">INDEX</text>
+
+      <rect x="128" y="20" width="36" height="16" rx="3" fill="#022C1D" stroke="#34D399" stroke-width="1"/>
+      <text x="146" y="32" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800" fill="#34D399" text-anchor="middle">94%</text>
+
+      <rect x="16" y="54" width="148" height="14" rx="2" fill="#041E15" fill-opacity="0.85"/>
+      <text x="22" y="64" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" fill="#94A3B8">ACTION: <tspan fill="#34D399">MOVE, COPY &amp; SYNC</tspan></text>
+
+      <g transform="translate(180, 52)">
+        <rect x="0" y="0" width="8" height="6" fill="url(#chromePiston)"/>
+        <rect x="4" y="6" width="4" height="6" fill="url(#chromePiston)"/>
+        <circle cx="6" cy="14" r="2.5" fill="#34D399" class="drip-anim-2" filter="url(#neonGlowGreen)"/>
+      </g>
+    </g>
+
+    <!-- ============================================== -->
+    <!-- VAT 3: AMBER AKTEN-SAFT (Execute / Dispatch) -->
+    <!-- ============================================== -->
+    <g transform="translate(875, 335)" filter="url(#dropShadowDark)">
+      <rect x="0" y="0" width="180" height="90" rx="8" fill="url(#metalDark)" stroke="#475569" stroke-width="2"/>
+      <rect x="0" y="4" width="180" height="8" fill="url(#chromePiston)"/>
+      <rect x="0" y="78" width="180" height="8" fill="url(#chromePiston)"/>
+      <rect x="8" y="16" width="164" height="58" rx="4" fill="#241202" stroke="#D97706" stroke-width="1.5"/>
+
+      <g clip-path="url(#vatClip3)">
+        <clipPath id="vatClip3">
+          <rect x="8" y="16" width="164" height="58" rx="4"/>
+        </clipPath>
+
+        <rect x="8" y="34" width="164" height="40" fill="url(#juiceAmberGrad)"/>
+
+        <g class="liquid-wave" transform="translate(8, 32)">
+          <use href="#wavePath" fill="#FBBF24" opacity="0.9"/>
+        </g>
+
+        <circle cx="28" cy="66" r="3" fill="#FEF3C7" class="bubble-3"/>
+        <circle cx="70" cy="64" r="2" fill="#FFFFFF" class="bubble-1"/>
+        <circle cx="115" cy="67" r="3.5" fill="#FEF3C7" class="bubble-2"/>
+        <circle cx="145" cy="63" r="2" fill="#FFFFFF" class="bubble-1"/>
+
+        <rect x="8" y="16" width="164" height="58" fill="url(#glassReflect)"/>
+      </g>
+
+      <rect x="16" y="20" width="105" height="18" rx="3" fill="#381E04" fill-opacity="0.8" stroke="#D97706" stroke-width="1"/>
+      <text x="22" y="33" class="vat-title" fill="#FEF3C7">AMBER SAFT</text>
+      <text x="86" y="33" class="vat-sub" fill="#FBBF24">EXEC</text>
+
+      <rect x="128" y="20" width="36" height="16" rx="3" fill="#3D1D03" stroke="#FBBF24" stroke-width="1"/>
+      <text x="146" y="32" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800" fill="#FBBF24" text-anchor="middle">76%</text>
+
+      <rect x="16" y="54" width="148" height="14" rx="2" fill="#241202" fill-opacity="0.85"/>
+      <text x="22" y="64" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" fill="#94A3B8">ACTION: <tspan fill="#FBBF24">RUN CLI &amp; PIPELINE</tspan></text>
+
+      <g transform="translate(180, 52)">
+        <rect x="0" y="0" width="8" height="6" fill="url(#chromePiston)"/>
+        <rect x="4" y="6" width="4" height="6" fill="url(#chromePiston)"/>
+        <circle cx="6" cy="14" r="2.5" fill="#FBBF24" class="drip-anim-3" filter="url(#neonGlowAmber)"/>
+      </g>
+    </g>
+
+    <!-- Support Pillars under Barrels -->
+    <rect x="910" y="427" width="10" height="25" fill="#1E293B"/>
+    <rect x="1010" y="427" width="10" height="25" fill="#1E293B"/>
+  </g>
+
+  <!-- ==================== FOOTER / BADGE BANNER ==================== -->
+  <g transform="translate(35, 472)">
+    <!-- Tech Info Line -->
+    <text x="10" y="16" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#64748B">
+      PIPELINE ARCHITECTURE: <tspan fill="#94A3B8">DROP-INBOX</tspan> ➔ <tspan fill="#38BDF8">SCAN &amp; DETECT</tspan> ➔ <tspan fill="#C084FC">TRIAGE MATRIX</tspan> ➔ <tspan fill="#FBBF24">HYDRAULIC ACTION PRESS</tspan> ➔ <tspan fill="#34D399">100% PURE SAFT</tspan>
+    </text>
+
+    <!-- Right Signature Badge -->
+    <rect x="955" y="2" width="170" height="22" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <text x="1040" y="16" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800" fill="#E2E8F0" text-anchor="middle">⚡ SAFT = PURE ACTION</text>
+  </g>
+</svg>
