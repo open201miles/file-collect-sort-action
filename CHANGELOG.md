@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Security contact fallback - 2026-12-14
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `README.md` and `README_de.md` no longer name `security@open-bricks.org`, which does not accept mail. Reports go through the GitHub advisory form; if private reporting is not enabled, through a detail-free "Security contact request" issue (for conduct: "Conduct contact request"). There is no monitored mailbox. The 48-hour / 5-business-day times are best-effort targets, not a contractual guarantee. `tests/test_metadata.py` checks the links and the absence of the dead addresses (no new test function, so the documented test count is unchanged).
+
 ### Repository Hygiene, CI-Matrix Hardening, PEP 621 Optional Deps & Privacy Gate (Pfad A) - 2026-11-14
 - **Policy & Privacy Gate Alignment**: Untracked internal `internal marketing log` and `internal task list` from version control while keeping `.gitignore` defenses active (`*internal marketing log`, `internal task list`, `.claude/`, `.codex/`, `.gemini/`, `.agent/`, `LOCK-CACHE.*`, `*.prof`); scrubbed host-scoped device literals from `CHANGELOG.md` and `tests/test_metadata.py` so `repo_privacy_gate` passes cleanly.
 - **Community & LLM Governance Files**: Added bilingual `CODE_OF_CONDUCT.md` (Contributor Covenant v2.1), `CONTRIBUTING.md`, `llm.txt` redirect to `llms.txt`, and structured `.github/ISSUE_TEMPLATE/` (`bug_report.md`, `feature_request.md`).

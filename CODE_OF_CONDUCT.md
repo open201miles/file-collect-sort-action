@@ -27,10 +27,12 @@ Inakzeptables Verhalten umfasst:
 
 ### Meldung und Durchsetzung
 
-Wenn Sie problematisches Verhalten beobachten, melden Sie es bitte über die im
-Repository vorgesehenen Kontaktkanäle (`security@open-bricks.org`)
-oder nehmen Sie direkt über GitHub Kontakt mit den Maintainern auf. Sensible
-Meldungen sollen nicht in öffentlichen Issues gepostet werden.
+Wenn Sie problematisches Verhalten beobachten, eröffnen Sie bitte eine
+[detailfreie Kontaktanfrage](https://github.com/open201miles/file-collect-sort-action/issues/new?title=Conduct%20contact%20request), die nur die
+Worte "Conduct contact request" enthält, oder nehmen Sie direkt über GitHub
+Kontakt mit den Maintainern auf. Ein Maintainer vereinbart dann einen privaten
+Kanal. Es gibt kein überwachtes Postfach. Details zum Vorfall gehören nicht in
+öffentliche Issues.
 
 Alle Beschwerden werden geprüft und angemessen bearbeitet.
 
@@ -62,9 +64,11 @@ Unacceptable behavior includes:
 
 ### Reporting and Enforcement
 
-If you observe abusive behavior, please use the repository's contact channels
-(`security@open-bricks.org`) or contact the maintainers
-directly through GitHub. Sensitive reports should not be posted in public issues.
+If you observe abusive behavior, please open a
+[detail-free contact request](https://github.com/open201miles/file-collect-sort-action/issues/new?title=Conduct%20contact%20request) that contains only the
+words "Conduct contact request", or contact the maintainers directly through
+GitHub. A maintainer will then arrange a private channel. There is no monitored
+mailbox. Details of an incident do not belong in public issues.
 
 All complaints will be reviewed and handled appropriately.
 
