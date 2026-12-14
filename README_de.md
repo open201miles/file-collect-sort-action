@@ -258,7 +258,7 @@ sequenceDiagram
 | `INV-MEM-07` | **Verarbeitungsgedächtnis je Ordner** | JSON-Hauptbuch (`processing-csa.json`) | Gewährleistet Idempotenz durch Protokollierung von Kategorien, Aktions-IDs und Zeitstempeln im Zielordner. |
 | `INV-STP-08` | **Konfigurierbare Stepping-Semantik** | Pipeline-Dispatcher (`fcsa.actions`) | Unterstützt deterministische geordnete Sequenzausführung (`default_stepping: true`, Duplikate bleiben erhalten) oder Mengenmodus (`false`). |
 | `INV-LLM-09` | **Zweisprachige Parität & LLM-Ready Kontext** | Dokumentationsarchitektur (`llms.txt`) | Vollständige strukturelle Parität zwischen Englisch (`README.md`) und Deutsch (`README_de.md`), ergänzt durch maschinenlesbares `llms.txt`. |
-| `INV-SLA-10` | **48h Reaktions- & 5-Tage Triage-SLA** | Sicherheitsrichtlinie (`SECURITY.md`) | Dedizierte Sicherheitskanäle (`security@open-bricks.org`) mit verbindlichem 48-Stunden-Reaktions- und 5-Tage-Triage-SLA. |
+| `INV-SLA-10` | **48h Reaktions- & 5-Tage Triage-SLA** | Sicherheitsrichtlinie (`SECURITY.md`) | GitHub-Meldeformular plus detailfreies Ausweich-Issue (kein Postfach), mit Bemühenszielen von 48 Stunden Reaktion und 5 Werktagen Triage. |
 
 ---
 
@@ -530,7 +530,7 @@ Diese Software wird unentgeltlich und quelloffen im Sinne der Open-Source-Gemein
 
 ### Sicherheits-Reaktions-SLA
 
-Gemäß unserer Verpflichtung zu vertrauenswürdiger Local-First-Automatisierung werden Sicherheitsmeldungen über `security@open-bricks.org` innerhalb von **48 Stunden** bestätigt und innerhalb von **5 Werktagen** formell triagiert (siehe [`SECURITY.md`](SECURITY.md)).
+Gemäß unserer Verpflichtung zu vertrauenswürdiger Local-First-Automatisierung streben wir an, Sicherheitsmeldungen (GitHub-Meldeformular, bei deaktivierten privaten Meldungen das detailfreie Ausweich-Issue) innerhalb von **48 Stunden** zu bestätigen und innerhalb von **5 Werktagen** formell zu triagieren, jeweils als Bemühensziel (siehe [`SECURITY.md`](SECURITY.md)).
 
 ### Open-Source-Lizenz
 

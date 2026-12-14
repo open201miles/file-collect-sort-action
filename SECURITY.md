@@ -38,9 +38,10 @@
 If you discover a security issue or unexpected privilege escalation in `file-collect-sort-action`:
 
 1. **Do not open a public issue.**
-2. Report the vulnerability privately via [GitHub Security Advisories](https://github.com/open201miles/file-collect-sort-action/security/advisories/new) (preferred) or at [security@open-bricks.org](mailto:security@open-bricks.org).
-3. Please include detailed steps to reproduce, sample configuration files, and expected versus observed behavior.
-4. We acknowledge receipt within 48 hours and provide an initial technical triage within 5 business days, coordinating remediation releases promptly.
+2. Report the vulnerability privately via [GitHub Security Advisories](https://github.com/open201miles/file-collect-sort-action/security/advisories/new) (preferred).
+3. **Fallback if that link shows no reporting form** (private reporting is not enabled for this repository): open a [detail-free security contact request](https://github.com/open201miles/file-collect-sort-action/issues/new?title=Security%20contact%20request) that contains only the words "Security contact request" - no vulnerability details, logs, paths or data. A maintainer will then arrange a private channel. There is currently no monitored security mailbox; please do not report by e-mail.
+4. Once a private channel exists, please include detailed steps to reproduce, sample configuration files, and expected versus observed behavior.
+5. Response targets (best-effort maintainer targets, not a contractual guarantee): we aim to acknowledge receipt within 48 hours and to provide an initial technical triage within 5 business days, coordinating remediation releases promptly.
 
 ---
 
@@ -78,6 +79,7 @@ If you discover a security issue or unexpected privilege escalation in `file-col
 Sollten Sie eine Sicherheitslücke oder fehlerhafte Pfadisolation in `file-collect-sort-action` feststellen:
 
 1. **Bitte erstellen Sie kein öffentliches Issue.**
-2. Melden Sie den Befund vertraulich über [GitHub Security Advisories](https://github.com/open201miles/file-collect-sort-action/security/advisories/new) (bevorzugt) oder per E-Mail an [security@open-bricks.org](mailto:security@open-bricks.org).
-3. Bitte fügen Sie eine Beschreibung, Reproduktionsschritte und Beispielkonfigurationen bei.
-4. Wir bestätigen den Eingang in der Regel innerhalb von 48 Stunden, führen innerhalb von 5 Werktagen eine technische Ersteinschätzung (Triage) durch und stellen zeitnah koordinierte Updates bereit.
+2. Melden Sie den Befund vertraulich über [GitHub Security Advisories](https://github.com/open201miles/file-collect-sort-action/security/advisories/new) (bevorzugt).
+3. **Ausweichweg, falls der Link kein Meldeformular zeigt** (private Meldungen sind für dieses Repository nicht aktiviert): Eröffnen Sie eine [detailfreie Kontaktanfrage](https://github.com/open201miles/file-collect-sort-action/issues/new?title=Security%20contact%20request), die nur die Worte "Security contact request" enthält - keine Details zur Lücke, keine Logs, Pfade oder Daten. Ein Maintainer vereinbart dann einen privaten Kanal. Derzeit gibt es kein überwachtes Security-Postfach; bitte nicht per E-Mail melden.
+4. Sobald ein privater Kanal besteht, fügen Sie bitte eine Beschreibung, Reproduktionsschritte und Beispielkonfigurationen bei.
+5. Reaktionsziele (Bemühenszusagen der Maintainer, keine vertragliche Garantie): Wir streben an, den Eingang innerhalb von 48 Stunden zu bestätigen und innerhalb von 5 Werktagen eine technische Ersteinschätzung (Triage) vorzunehmen; koordinierte Updates folgen zeitnah.

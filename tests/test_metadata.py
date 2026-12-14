@@ -123,8 +123,13 @@ def test_security_policy_structure():
     assert "Local-First & Zero-Egress-Invariante" in content
     assert "Fail-Closed Delete & Trash Protection" in content
     assert "Mandatory Dry-Run-First Safety Gate" in content
-    assert "security@open-bricks.org" in content
-    assert "security/advisories" in content
+    repo = "https://github.com/open201miles/file-collect-sort-action"
+    assert content.count(f"{repo}/security/advisories/new") == 2
+    assert content.count(f"{repo}/issues/new?title=Security%20contact%20request") == 2
+    assert "no monitored security mailbox" in content
+    assert "best-effort" in content
+    for dead in ("@ellmos.ai", "@open-bricks.org", "@lukasgeiger.com"):
+        assert dead not in content
     assert "48 hours" in content and "48 Stunden" in content
     assert "5 business days" in content and "5 Werktagen" in content
     assert "0.1.x" in content
@@ -919,6 +924,11 @@ def test_community_governance_files_present():
     """Verify required community governance, LLM redirect, and issue template files exist."""
     coc = (ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
     assert "Contributor Covenant" in coc
+    repo = "https://github.com/open201miles/file-collect-sort-action"
+    assert coc.count(f"{repo}/issues/new?title=Conduct%20contact%20request") == 2
+    assert "@open-bricks.org" not in coc
+    for doc_name in ("README.md", "README_de.md"):
+        assert "@open-bricks.org" not in (ROOT / doc_name).read_text(encoding="utf-8")
 
     contrib = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
     assert "fcsa" in contrib

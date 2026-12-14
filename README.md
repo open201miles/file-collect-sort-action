@@ -257,7 +257,7 @@ sequenceDiagram
 | `INV-MEM-07` | **Per-Folder Processing Memory Ledger** | JSON Ledger (`processing-csa.json`) | Maintains idempotency by recording categorized files, applied action IDs, and mtimes directly inside each target directory, preventing re-execution loops. |
 | `INV-STP-08` | **Configurable Stepping Semantics** | Pipeline Dispatcher (`fcsa.actions`) | Supports deterministic ordered sequential stepping (`default_stepping: true`, preserving duplicate action invocations) or set reduction (`false`). |
 | `INV-LLM-09` | **Bilingual Parity & LLM-Ready Context** | Documentation Architecture (`llms.txt`) | Full structural and semantic parity between English (`README.md`) and German (`README_de.md`), paired with structured `llms.txt`. |
-| `INV-SLA-10` | **48-Hour Response & 5-Day Triage SLA** | Security Policy (`SECURITY.md`) | Dedicated security channels (`security@open-bricks.org`) committed to 48-hour response and 5-business-day triage SLA. |
+| `INV-SLA-10` | **48-Hour Response & 5-Day Triage SLA** | Security Policy (`SECURITY.md`) | GitHub advisory form plus a detail-free fallback issue (no mailbox), with best-effort targets of 48-hour response and 5-business-day triage. |
 
 ---
 
@@ -528,7 +528,7 @@ This software is provided free of charge ("as-is") in the spirit of open-source 
 
 ### Security Response SLA
 
-In alignment with our open-source commitment to safe local-first automation, vulnerabilities reported via `security@open-bricks.org` receive an initial acknowledgment within **48 hours** and formal triage within **5 business days** (see [`SECURITY.md`](SECURITY.md)).
+In alignment with our open-source commitment to safe local-first automation, we aim to acknowledge vulnerability reports (GitHub advisory form, or the detail-free fallback issue if private reporting is off) within **48 hours** and to triage them within **5 business days**, as best-effort targets (see [`SECURITY.md`](SECURITY.md)).
 
 ### Open-Source License
 
