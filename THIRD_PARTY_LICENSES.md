@@ -61,7 +61,7 @@ The following matrix maps the architectural runtime invariants (`INV-LOCAL-01` t
 | **INV-MEM-07** | Per-Folder Processing Memory | `fcsa.memory` (`processing-csa.json`) | MIT (fcsa) | Local folder ledger records applied action IDs for idempotency |
 | **INV-STP-08** | Configurable Stepping Semantics | `fcsa.actions` (Ordered vs. Set Dispatch) | MIT (fcsa) | Deterministic sequential execution preserving intentional duplicates |
 | **INV-LLM-09** | Bilingual Parity & LLM-Ready | Documentation Architecture (`llms.txt`, READMEs) | MIT (fcsa) | 18-point bilingual navigation with dual reciprocal HTML anchors |
-| **INV-SLA-10** | 48h Security Response SLA | Coordinated Vulnerability Policy (`SECURITY.md`) | MIT (fcsa) | Binding 48h initial response and 5-business-day triage commitment |
+| **INV-SLA-10** | 48h Security Response SLA | Coordinated Vulnerability Policy (`SECURITY.md`) | MIT (fcsa) | Targeted 48h initial response and 5-business-day triage goal |
 
 ---
 

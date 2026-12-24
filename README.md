@@ -7,14 +7,9 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-128%20passed%20%7C%20100%25%20green-brightgreen)](#tests)
-[![Verified: 2026-11-14](https://img.shields.io/badge/verified-2026--11--14-blue.svg)](#tests)
 [![Attribution](https://img.shields.io/badge/attribution-NOTICE-blue.svg)](NOTICE)
-[![License Audit](https://img.shields.io/badge/license%20audit-0%25%20copyleft%20%7C%20permissive-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Last Checked](https://img.shields.io/badge/last--checked-2026--11--14-informational.svg)](CHANGELOG.md)
 [![Security](https://img.shields.io/badge/security-Local--First-green.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/security%20SLA-48h%20response%20%7C%205d%20triage-blue.svg)](SECURITY.md)
-[![Privacy](https://img.shields.io/badge/privacy-Zero--Egress-brightgreen.svg)](SECURITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Ecosystem](https://img.shields.io/badge/ecosystem-open201miles-purple.svg)](https://github.com/open201miles)
 [![Umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
@@ -37,7 +32,7 @@ refuses to execute until a dry run for that path has been confirmed.
 
 1. [✨ Highlights & Core Philosophy](#highlights--core-philosophy)
 2. [🎯 Target Personas & Discoverability](#target-personas--discoverability)
-3. [⚖️ Comparative Matrix vs Alternatives](#comparative-matrix-vs-alternatives)
+3. [At a glance](#comparative-matrix-vs-alternatives)
 4. [🏗️ System Architecture Flow](#system-architecture-flow)
 5. [🔄 End-to-End Task & Safety Lifecycle](#end-to-end-task--safety-lifecycle)
 6. [🛡️ Governance & Runtime Invariants](#governance--runtime-invariants)
@@ -79,25 +74,24 @@ refuses to execute until a dry run for that path has been confirmed.
 | **[PERSONA-03] System Administrators & Power Users** | Managing crowded inboxes, downloads, dropboxes, and shared network directories. | Fragile shell/cron scripts lack preview safety, silently overwrite existing files, or permanently delete user data on errors. | Mandatory dry-run-first gate (`fcsa run` requires confirmed preview), SHA-256 duplicate collision handling, and fail-closed trash relocation (`trash_dir`). |
 | **[PERSONA-04] Compliance, Safety & Governance Officers** | Regulating data governance policies and directory boundaries in enterprise environments. | Unconstrained scripts escaping allowed paths, deleting protected data, or modifying directories without cryptographic receipts. | Strict explicit `scan_paths` allowlist, defensive rejection of sensitive paths (`.PRIVAT`, `CREDENTIALS`), and auditable dry-run confirmation state. |
 
-**High-Intent Discovery Keywords & Topic Tags:** `file-organizer`, `file-triage`, `sorting-agent`, `config-driven`, `local-first`, `zero-egress`, `dry-run`, `safety-gate`, `sha256-deduplication`, `declarative-pipeline`, `automation`, `developer-tools`, `python`, `cli`, `fail-closed`, `batch-processing`, `desktop-automation`, `open201miles`, `open-bricks`, `privacy-first`.
 
 ---
 
 <a id="sec-03"></a><a id="comparative-matrix-vs-alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## Comparative Matrix vs Alternatives
+## At a glance
 
-| Architectural & Invariant Criterion | `fcsa` (`file-collect-sort-action`) | Ad-hoc Python/Shell Scripts | Hazel (macOS) | DropIt / FileJuggler (Windows) | Cloud Automation (Zapier / Make) |
-|:---|:---|:---|:---|:---|:---|
-| **INV-LOCAL-01: Zero-Egress & Data Privacy** | **100% Offline / Local-First (0 Sockets)** | Variable / Undefined | Local (Proprietary) | Local (Proprietary) | Unsafe (Cloud payload egress) |
-| **INV-SEC-02: Non-Elevation & User Mode** | **Unprivileged (`RunAsInvoker`)** | Variable / Script-level | Standard User | Standard User | Cloud Multi-tenant Worker |
-| **INV-GATE-03: Mandatory Dry-Run Gate** | **Enforced (Cryptographically Re-armed)** | None (runs live immediately) | Manual rule preview only | Partial manual preview | None |
-| **INV-FPT-04: Settings Fingerprint (SHA-256)** | **Yes (`fcsa.fingerprint`)** | None (silent drifts) | None | None | None |
-| **INV-DEL-05: Fail-Closed Double-Gated Delete** | **Yes (Default to `trash_dir`)** | No (`os.remove` unlinks instantly) | Move to Trash | Move to Trash / Hard delete | Instant permanent delete |
-| **INV-PTH-06: Strict Path Allowlist Guard** | **Strict Allowlist + Sensitive Traversal Blocks** | Missing (arbitrary path writes) | Folder-scoped GUI | Folder-scoped GUI | Restricted Cloud Drives |
-| **INV-MEM-07: Per-Folder Processing Memory** | **Yes (`processing-csa.json`)** | None (stateless re-triggers) | Internal opaque database | Internal application log | Cloud execution log |
-| **INV-STP-08: Configurable Stepping Semantics** | **Ordered Sequence vs. Deduplicated Set** | Procedural script logic | Single-pass rules | Single-pass rules | Linear graph actions |
-| **INV-LLM-09: Headless & Agent-Ready Context** | **Yes (CLI, JSON schema, `llms.txt`)** | Scripting only | No (GUI-centric only) | No (GUI-centric only) | Webhook-driven only |
-| **INV-SLA-10: Security SLA & Multi-OS CI** | **48h Response SLA & Multi-OS CI** | None | Commercial vendor support | Sporadic / Inactive | Enterprise SLA tier |
+| Architectural & Invariant Criterion | `fcsa` (`file-collect-sort-action`) |
+|:---|:---|
+| **INV-LOCAL-01: Zero-Egress & Data Privacy** | **100% Offline / Local-First (0 Sockets)** |
+| **INV-SEC-02: Non-Elevation & User Mode** | **Unprivileged (`RunAsInvoker`)** |
+| **INV-GATE-03: Mandatory Dry-Run Gate** | **Enforced (Cryptographically Re-armed)** |
+| **INV-FPT-04: Settings Fingerprint (SHA-256)** | **Yes (`fcsa.fingerprint`)** |
+| **INV-DEL-05: Fail-Closed Double-Gated Delete** | **Yes (Default to `trash_dir`)** |
+| **INV-PTH-06: Strict Path Allowlist Guard** | **Strict Allowlist + Sensitive Traversal Blocks** |
+| **INV-MEM-07: Per-Folder Processing Memory** | **Yes (`processing-csa.json`)** |
+| **INV-STP-08: Configurable Stepping Semantics** | **Ordered Sequence vs. Deduplicated Set** |
+| **INV-LLM-09: Headless & Agent-Ready Context** | **Yes (CLI, JSON schema, `llms.txt`)** |
+| **INV-SLA-10: Security SLA & Multi-OS CI** | **48h Response SLA & Multi-OS CI** |
 
 ---
 
@@ -515,7 +509,7 @@ Turning this on for actual folders is a deliberate next step for the user once c
 <a id="sec-17"></a><a id="security-policy--vulnerability-reporting"></a><a id="sicherheitsrichtlinie--schwachstellenmeldung"></a>
 ## Security Policy & Vulnerability Reporting
 
-`file-collect-sort-action` maintains a comprehensive bilingual security policy in [`SECURITY.md`](SECURITY.md). It establishes strict 48-hour response SLAs, private vulnerability disclosure channels via GitHub Security Advisories, and verified zero-network-egress invariants.
+`file-collect-sort-action` maintains a comprehensive bilingual security policy in [`SECURITY.md`](SECURITY.md). It establishes 48-hour response SLAs, private vulnerability disclosure channels via GitHub Security Advisories, and verified zero-network-egress invariants.
 
 ---
 
