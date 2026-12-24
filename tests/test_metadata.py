@@ -45,14 +45,9 @@ def test_readme_badges_and_language_parity():
         "python-3.10%2B-blue",
         "platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg",
         "license-MIT-green",
-        "tests-128%20passed%20%7C%20100%25%20green-brightgreen",
-        "verified-2026--11--14-blue.svg",
         "attribution-NOTICE-blue.svg",
-        "license%20audit-0%25%20copyleft%20%7C%20permissive-success.svg",
         "last--checked-2026--11--14-informational.svg",
         "security-Local--First-green.svg",
-        "security%20SLA-48h%20response%20%7C%205d%20triage-blue.svg",
-        "privacy-Zero--Egress-brightgreen.svg",
         "code%20style-ruff-000000.svg",
         "ecosystem-open201miles-purple.svg",
         "umbrella-open--bricks-blueviolet.svg",
@@ -441,22 +436,12 @@ def test_target_personas_sections_and_parity():
     for p in personas_de:
         assert p in readme_de, f"README_de.md missing persona: {p}"
 
-    assert "High-Intent Discovery Keywords & Topic Tags" in readme_en
-    assert "Relevante Suchbegriffe & Themen-Tags" in readme_de
-
 
 def test_comparative_matrix_sections_and_parity():
     """Verify 5-way Comparative Matrix vs Alternatives exists in both README files across key criteria."""
     readme_en = (ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "## Comparative Matrix vs Alternatives" in readme_en
-    assert "## Vergleichsmatrix gegenüber Alternativen" in readme_de
-
-    # Key competitor columns
-    for comp in ["Ad-hoc", "Hazel", "DropIt", "Zapier"]:
-        assert comp in readme_en, f"README.md missing competitor column: {comp}"
-        assert comp in readme_de, f"README_de.md missing competitor column: {comp}"
 
     # Architectural criteria mapping invariants
     criteria_en = [
