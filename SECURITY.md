@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 **[English](#english)** | **[Deutsch](#deutsch)**
 
 ---
@@ -82,4 +86,4 @@ Sollten Sie eine Sicherheitslücke oder fehlerhafte Pfadisolation in `file-colle
 2. Melden Sie den Befund vertraulich über [GitHub Security Advisories](https://github.com/open201miles/file-collect-sort-action/security/advisories/new) (bevorzugt).
 3. **Ausweichweg, falls der Link kein Meldeformular zeigt** (private Meldungen sind für dieses Repository nicht aktiviert): Eröffnen Sie eine [detailfreie Kontaktanfrage](https://github.com/open201miles/file-collect-sort-action/issues/new?title=Security%20contact%20request), die nur die Worte "Security contact request" enthält - keine Details zur Lücke, keine Logs, Pfade oder Daten. Ein Maintainer vereinbart dann einen privaten Kanal. Derzeit gibt es kein überwachtes Security-Postfach; bitte nicht per E-Mail melden.
 4. Sobald ein privater Kanal besteht, fügen Sie bitte eine Beschreibung, Reproduktionsschritte und Beispielkonfigurationen bei.
-5. Reaktionsziele (Bemühenszusagen der Maintainer, keine vertragliche Garantie): Wir streben an, den Eingang innerhalb von 48 Stunden zu bestätigen und innerhalb von 5 Werktagen eine technische Ersteinschätzung (Triage) vorzunehmen; koordinierte Updates folgen zeitnah.
+5. Reaktionsziele (Bemühensziele der Maintainer, keine vertragliche Garantie): Wir streben an, den Eingang innerhalb von 48 Stunden zu bestätigen und innerhalb von 5 Werktagen eine technische Ersteinschätzung (Triage) vorzunehmen; koordinierte Updates folgen zeitnah.

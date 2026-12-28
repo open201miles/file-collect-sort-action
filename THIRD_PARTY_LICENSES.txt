@@ -36,7 +36,7 @@ Architectural Invariant Guarantees:
 - INV-MEM-07:   Per-Folder Processing Memory (processing-csa.json idempotent tracking).
 - INV-STP-08:   Configurable Stepping Semantics (ordered vs. set dispatch).
 - INV-LLM-09:   Bilingual parity & LLM-ready index (18-point dual anchors & llms.txt).
-- INV-SLA-10:   48-hour security response SLA and 5-business-day triage commitment.
+- INV-SLA-10:   48-hour security response SLA and 5-business-day triage goal.
 
 --------------------------------------------------------------------------------
 2. DIRECT RUNTIME DEPENDENCIES

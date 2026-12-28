@@ -7,14 +7,9 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-128%20passed%20%7C%20100%25%20green-brightgreen)](#tests)
-[![Verified: 2026-11-14](https://img.shields.io/badge/verified-2026--11--14-blue.svg)](#tests)
 [![Attribution](https://img.shields.io/badge/attribution-NOTICE-blue.svg)](NOTICE)
-[![License Audit](https://img.shields.io/badge/license%20audit-0%25%20copyleft%20%7C%20permissive-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Last Checked](https://img.shields.io/badge/last--checked-2026--11--14-informational.svg)](CHANGELOG.md)
 [![Security](https://img.shields.io/badge/security-Local--First-green.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/security%20SLA-48h%20response%20%7C%205d%20triage-blue.svg)](SECURITY.md)
-[![Privacy](https://img.shields.io/badge/privacy-Zero--Egress-brightgreen.svg)](SECURITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Ecosystem](https://img.shields.io/badge/ecosystem-open201miles-purple.svg)](https://github.com/open201miles)
 [![Umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
@@ -38,7 +33,7 @@ Ausführung, solange kein bestätigter Dry-Run für diesen Pfad vorliegt.
 
 1. [✨ Kernmerkmale & Philosophie](#kernmerkmale--philosophie)
 2. [🎯 Zielgruppen & Auffindbarkeit](#zielgruppen--auffindbarkeit)
-3. [⚖️ Vergleichsmatrix gegenüber Alternativen](#vergleichsmatrix-gegenueber-alternativen)
+3. [Eigenschaften im Überblick](#vergleichsmatrix-gegenueber-alternativen)
 4. [🏗️ Systemarchitektur-Fluss](#systemarchitektur-fluss)
 5. [🔄 End-to-End Aufgaben- & Sicherheits-Lebenszyklus](#end-to-end-aufgaben--sicherheits-lebenszyklus)
 6. [🛡️ Governance- & Laufzeit-Invarianten](#governance--laufzeit-invarianten)
@@ -80,25 +75,24 @@ Ausführung, solange kein bestätigter Dry-Run für diesen Pfad vorliegt.
 | **[PERSONA-03] Systemadministratoren & Power-User** | Automatisierte Organisation von `Downloads/`, `Inbox/` und gemeinsamen Netzwerkfreigaben. | Fragile Shell-/Batch-Skripte ohne Vorschau-Absicherung überschreiben Dateien stillschweigend oder löschen Daten unwiderruflich. | Verbindliches Dry-Run-Sicherheitsgatter (`fcsa run` erfordert bestätigten Probelauf), SHA-256 Duplikaterkennung und sichere Papierkorb-Ablage (`trash_dir`). |
 | **[PERSONA-04] Compliance-, Sicherheits- & Governance-Verantwortliche** | Durchsetzung strenger Governance-Vorgaben und Verzeichnisgrenzen in regulierten Umgebungen. | Skripte brechen aus zugewiesenen Verzeichnissen aus, löschen Schutzbereiche oder verändern Bestände ohne Prüfprotokoll. | Strikte Positivliste (`scan_paths`), automatische Abweisung sensibler Pfade (`.PRIVAT`, `CREDENTIALS`) und kryptographische Auditierbarkeit. |
 
-**Relevante Suchbegriffe & Themen-Tags:** `file-organizer`, `file-triage`, `sorting-agent`, `config-driven`, `local-first`, `zero-egress`, `dry-run`, `safety-gate`, `sha256-deduplication`, `declarative-pipeline`, `automation`, `developer-tools`, `python`, `cli`, `fail-closed`, `batch-processing`, `desktop-automation`, `open201miles`, `open-bricks`, `privacy-first`.
 
 ---
 
 <a id="sec-03"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="comparative-matrix-vs-alternatives"></a>
-## Vergleichsmatrix gegenüber Alternativen
+## Eigenschaften im Überblick
 
-| Architektur- & Invarianten-Kriterium | `fcsa` (`file-collect-sort-action`) | Ad-hoc Python-/Shell-Skripte | Hazel (macOS) | DropIt / FileJuggler (Windows) | Cloud-Automatisierung (Zapier / Make) |
-|:---|:---|:---|:---|:---|:---|
-| **INV-LOCAL-01: Zero-Egress & Datenschutz** | **100% Offline / Local-First (0 Sockets)** | Variabel / Undefiniert | Lokal (proprietär) | Lokal (proprietär) | Unsicher (Cloud-Egress aller Daten) |
-| **INV-SEC-02: Non-Elevation & User-Modus** | **Unprivilegiert (`RunAsInvoker`)** | Variabel / Skriptebene | Standard-Benutzer | Standard-Benutzer | Cloud Multi-Tenant Worker |
-| **INV-GATE-03: Verbindliches Dry-Run-Gatter** | **Erzwungen (Kryptographisch reaktiviert)**| Fehlt (führt direkt scharf aus) | Nur manuelle Regel-Vorschau | Eingeschränkte Vorschau | Fehlt |
-| **INV-FPT-04: Einstellungsabdruck (SHA-256)** | **Ja (`fcsa.fingerprint`)** | Fehlt (stille Abweichungen) | Fehlt | Fehlt | Fehlt |
-| **INV-DEL-05: Fail-Closed Doppeltes Löschgatter** | **Ja (Standardablage in `trash_dir`)** | Nein (`os.remove` löscht sofort) | Papierkorb | Papierkorb / Hard delete | Endgültiges Löschen |
-| **INV-PTH-06: Strikter Pfad-Positivlisten-Schutz** | **Strikte Positivliste + Sensitiv-Sperren** | Fehlt (beliebige Schreibzugriffe) | Verzeichnisbezogene GUI | Verzeichnisbezogene GUI | Zugriffsbeschränkte Cloud-Drives |
-| **INV-MEM-07: Verarbeitungsgedächtnis je Ordner** | **Ja (`processing-csa.json`)** | Fehlt (Zustandslosigkeit) | Intransparente SQLite-DB | Anwendungs-Logfile | Cloud-Verlaufsprotokoll |
-| **INV-STP-08: Konfigurierbare Stepping-Semantik** | **Geordnete Sequenz vs. Mengen-Modus** | Prozedurale Skriptlogik | Einzeldurchlauf-Regeln | Einzeldurchlauf-Regeln | Lineare Graph-Aktionen |
-| **INV-LLM-09: Headless & Agent-Ready Kontext** | **Ja (CLI, JSON-Schema, `llms.txt`)** | Nur Skriptebene | Nein (reine GUI-Anwendung) | Nein (reine GUI-Anwendung) | Nur Webhook-getrieben |
-| **INV-SLA-10: Sicherheits-SLA & Multi-OS CI** | **48h Reaktions-SLA & Multi-OS CI** | Fehlt | Herstellersupport | Sporadisch / Inaktiv | Enterprise-SLA-Klasse |
+| Architektur- & Invarianten-Kriterium | `fcsa` (`file-collect-sort-action`) |
+|:---|:---|
+| **INV-LOCAL-01: Zero-Egress & Datenschutz** | **100% Offline / Local-First (0 Sockets)** |
+| **INV-SEC-02: Non-Elevation & User-Modus** | **Unprivilegiert (`RunAsInvoker`)** |
+| **INV-GATE-03: Verbindliches Dry-Run-Gatter** | **Erzwungen (Kryptographisch reaktiviert)**|
+| **INV-FPT-04: Einstellungsabdruck (SHA-256)** | **Ja (`fcsa.fingerprint`)** |
+| **INV-DEL-05: Fail-Closed Doppeltes Löschgatter** | **Ja (Standardablage in `trash_dir`)** |
+| **INV-PTH-06: Strikter Pfad-Positivlisten-Schutz** | **Strikte Positivliste + Sensitiv-Sperren** |
+| **INV-MEM-07: Verarbeitungsgedächtnis je Ordner** | **Ja (`processing-csa.json`)** |
+| **INV-STP-08: Konfigurierbare Stepping-Semantik** | **Geordnete Sequenz vs. Mengen-Modus** |
+| **INV-LLM-09: Headless & Agent-Ready Kontext** | **Ja (CLI, JSON-Schema, `llms.txt`)** |
+| **INV-SLA-10: Sicherheits-SLA & Multi-OS CI** | **48h Reaktions-SLA & Multi-OS CI** |
 
 ---
 
@@ -517,7 +511,7 @@ bewusster nächster Schritt für den Nutzer nach Prüfung der Konfigurationen un
 <a id="sec-17"></a><a id="sicherheitsrichtlinie--schwachstellen-meldung"></a><a id="security-policy--vulnerability-reporting"></a>
 ## Sicherheitsrichtlinie & Schwachstellen-Meldung
 
-`file-collect-sort-action` unterhält eine verbindliche zweisprachige Sicherheitsrichtlinie in [`SECURITY.md`](SECURITY.md). Sie definiert 48-Stunden-Reaktions-SLAs, private Sicherheitsmeldewege über GitHub Security Advisories und garantierte Zero-Network-Egress-Invarianten.
+`file-collect-sort-action` unterhält eine zweisprachige Sicherheitsrichtlinie in [`SECURITY.md`](SECURITY.md). Sie definiert 48-Stunden-Reaktions-SLAs, private Sicherheitsmeldewege über GitHub Security Advisories und Zero-Network-Egress-Invarianten.
 
 ---
 
