@@ -7,10 +7,10 @@
   "kind": "tool",
   "status": "development",
   "visibility": "public",
-  "description": "Configuration-driven file scan/categorize/act agent (fcsa): incremental scanner with per-path processing memory and settings fingerprint, template-based categorizer, and a stepped action engine (move/copy/duplicate-check/delete/OCR-extract/place-information) with fail-closed delete and a mandatory-dry-run-first safety gate.",
+  "description": "Configuration-driven file scan/categorize/act agent (fcsa): incremental scanner with per-path processing memory and settings fingerprint, template-based categorizer, and a stepped action engine (move/copy/duplicate-check/delete/OCR-extract/place-information) with fail-closed delete and a dry-run-first safety gate that is on by default.",
   "package": "fcsa",
   "entrypoints": {
-    "cli": "fcsa.cli:main"
+    "cli": "fcsa"
   },
   "provides": [
     "tool.file-sorting",
