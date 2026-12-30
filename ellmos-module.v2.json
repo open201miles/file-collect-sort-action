@@ -1,0 +1,47 @@
+{
+  "schema": "ellmos.module.v2",
+  "id": "file-collect-sort-action",
+  "display_name": "file-collect-sort-action",
+  "version": "0.1.4",
+  "category": "tools",
+  "kind": "tool",
+  "status": "development",
+  "visibility": "public",
+  "description": "Configuration-driven file scan/categorize/act agent (fcsa): incremental scanner with per-path processing memory and settings fingerprint, template-based categorizer, and a stepped action engine (move/copy/duplicate-check/delete/OCR-extract/place-information) with fail-closed delete and a mandatory-dry-run-first safety gate.",
+  "package": "fcsa",
+  "entrypoints": {
+    "cli": "fcsa.cli:main"
+  },
+  "provides": [
+    "tool.file-sorting",
+    "tool.file-categorization"
+  ],
+  "requires": [],
+  "optional": [
+    "tool.ocr-extraction"
+  ],
+  "conflicts": [],
+  "surfaces": [
+    "library",
+    "cli"
+  ],
+  "state": {
+    "ownership": "module",
+    "location": "user-home"
+  },
+  "boundaries": {
+    "network": "none",
+    "data": "user-local",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ]
+  },
+  "source_of_truth": {
+    "type": "git-repository",
+    "path": ".",
+    "repository": "https://github.com/open201miles/file-collect-sort-action"
+  },
+  "adapters": []
+}
